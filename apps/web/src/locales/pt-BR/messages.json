@@ -24,7 +24,6 @@
     "translation": ", ou veja nosso"
   },
   "A7kMZX": {
-    "translation": "",
     "message": "{0, plural, one {# account} other {# accounts}}",
     "placeholders": {
       "0": [
@@ -37,10 +36,10 @@
         "src/views/domains/index.tsx",
         298
       ]
-    ]
+    ],
+    "translation": ""
   },
   "PKdapJ": {
-    "translation": "",
     "message": "{0, plural, one {# day ago} other {# days ago}}",
     "placeholders": {
       "0": [
@@ -53,7 +52,8 @@
         "src/views/domains/index.tsx",
         230
       ]
-    ]
+    ],
+    "translation": ""
   },
   "7oibsn": {
     "message": "{0, plural, one {# entry} other {# entries}}",
@@ -66,13 +66,12 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        444
+        535
       ]
     ],
     "translation": ""
   },
   "vphbzv": {
-    "translation": "",
     "message": "{0, plural, one {# row detected} other {# rows detected}}",
     "placeholders": {
       "0": [
@@ -85,7 +84,8 @@
         "src/views/domains/components/DomainImportForm.tsx",
         38
       ]
-    ]
+    ],
+    "translation": ""
   },
   "XOue+X": {
     "message": "{0} (deleted list)",
@@ -188,7 +188,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        65
+        70
       ]
     ],
     "translation": "{0} foi adicionado aos seus favoritos."
@@ -204,7 +204,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        66
+        71
       ]
     ],
     "translation": "{0} foi removido dos seus favoritos."
@@ -258,7 +258,6 @@
     "translation": "{boardCount, plural, one {Importar quadro (1)} other {Importar quadros ({boardCount})}}"
   },
   "o6i44D": {
-    "translation": "",
     "message": "{created} added, {skipped} skipped as duplicates.",
     "placeholders": {
       "created": [
@@ -274,10 +273,10 @@
         "src/views/domains/index.tsx",
         135
       ]
-    ]
+    ],
+    "translation": ""
   },
   "DPwDyn": {
-    "translation": "",
     "message": "{days, plural, one {in # day} other {in # days}}",
     "placeholders": {
       "days": [
@@ -290,7 +289,8 @@
         "src/views/domains/index.tsx",
         229
       ]
-    ]
+    ],
+    "translation": ""
   },
   "yndBF+": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
@@ -360,7 +360,6 @@
     "translation": ""
   },
   "Hl6MZO": {
-    "translation": "",
     "message": "{upcomingCount, plural, one {# renewal in the next 30 days} other {# renewals in the next 30 days}}",
     "placeholders": {
       "upcomingCount": [
@@ -373,7 +372,8 @@
         "src/views/domains/index.tsx",
         303
       ]
-    ]
+    ],
+    "translation": ""
   },
   "h/eDNV": {
     "message": "+ {overflowCount} more",
@@ -390,6 +390,22 @@
       ]
     ],
     "translation": "+ {overflowCount} mais"
+  },
+  "ier6kg": {
+    "translation": "",
+    "message": "+{hiddenCount} more",
+    "placeholders": {
+      "hiddenCount": [
+        "hiddenCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/worklog/components/WorkLogMonthCalendar.tsx",
+        128
+      ]
+    ]
   },
   "be30i9": {
     "message": "$0",
@@ -622,7 +638,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        520
+        521
       ],
       [
         "src/views/public/board/CardModal.tsx",
@@ -705,7 +721,20 @@
         157
       ]
     ],
-    "translation": "Adicionar um item..."
+    "translation": "Adicionar um item...",
+    "obsolete": true
+  },
+  "GoY1sa": {
+    "translation": "",
+    "message": "Add an item... (type '@' to mention)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/card/components/NewChecklistItemForm.tsx",
+        129
+      ]
+    ]
   },
   "V8euYO": {
     "message": "Add attachment",
@@ -754,7 +783,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        198
+        202
       ]
     ],
     "translation": "Adicionar item da lista de verificação"
@@ -766,7 +795,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        742
+        737
       ]
     ],
     "translation": ""
@@ -782,7 +811,7 @@
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        90
+        98
       ]
     ],
     "translation": "Adicionar comentário... (digite '/' para abrir comandos ou '@' para mencionar)"
@@ -794,7 +823,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        531
+        550
       ]
     ],
     "translation": "Adicionar descrição... (digite '/' para abrir comandos ou '@' para mencionar)"
@@ -806,13 +835,12 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        176
+        179
       ]
     ],
     "translation": "Adicionar detalhes..."
   },
   "SbL5Je": {
-    "translation": "",
     "message": "Add domain",
     "placeholders": {},
     "comments": [],
@@ -825,7 +853,8 @@
         "src/views/domains/index.tsx",
         341
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Rd7v4h": {
     "message": "Add entry",
@@ -834,7 +863,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        402
+        473
       ]
     ],
     "translation": ""
@@ -878,7 +907,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        737
+        732
       ]
     ],
     "translation": ""
@@ -914,7 +943,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        152
+        161
       ]
     ],
     "translation": "Adicionar aos favoritos"
@@ -930,7 +959,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        397
+        468
       ]
     ],
     "translation": ""
@@ -961,7 +990,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        110
+        113
       ]
     ],
     "translation": "adicionou {0} etiquetas: <0>{labelList}</0>"
@@ -973,7 +1002,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        140
+        143
       ]
     ],
     "translation": "adicionou um checklist"
@@ -985,7 +1014,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        143
+        146
       ]
     ],
     "translation": "adicionou um item do checklist"
@@ -997,7 +1026,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        136
+        139
       ]
     ],
     "translation": "adicionou uma etiqueta ao cartão"
@@ -1009,7 +1038,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        138
+        141
       ]
     ],
     "translation": "adicionou um membro ao cartão"
@@ -1021,7 +1050,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        148
+        151
       ]
     ],
     "translation": "adicionou um anexo"
@@ -1037,7 +1066,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        299
+        302
       ]
     ],
     "translation": "adicionou um anexo <0>{0}</0>"
@@ -1053,7 +1082,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        229
+        232
       ]
     ],
     "translation": "adicionou checklist <0>{0}</0>"
@@ -1069,7 +1098,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        253
+        256
       ]
     ],
     "translation": "adicionou item do checklist <0>{0}</0>"
@@ -1085,7 +1114,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        213
+        216
       ]
     ],
     "translation": "adicionou etiqueta <0>{0}</0>"
@@ -1097,7 +1126,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        62
+        67
       ]
     ],
     "translation": "Adicionado aos favoritos"
@@ -1234,7 +1263,6 @@
     "translation": "Todas as substituições de permissões de membros foram redefinidas para os padrões de suas funções."
   },
   "jBtpMP": {
-    "translation": "",
     "message": "All statuses",
     "placeholders": {},
     "comments": [],
@@ -1243,7 +1271,8 @@
         "src/views/domains/index.tsx",
         381
       ]
-    ]
+    ],
+    "translation": ""
   },
   "UQbwrz": {
     "message": "All systems operational",
@@ -1298,7 +1327,6 @@
     "translation": "Já tem uma conta? <0><1>Entrar</1></0>"
   },
   "iPE24U": {
-    "translation": "",
     "message": "Amounts must be whole numbers, e.g. 6000",
     "placeholders": {},
     "comments": [],
@@ -1307,7 +1335,8 @@
         "src/views/domains/components/DomainAccountForm.tsx",
         198
       ]
-    ]
+    ],
+    "translation": ""
   },
   "j1+HPc": {
     "message": "An error occurred while connecting your GitHub account.",
@@ -1500,7 +1529,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        132
+        141
       ]
     ],
     "translation": "Arquivar quadro"
@@ -1563,7 +1592,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        125
+        134
       ]
     ],
     "translation": ""
@@ -1575,7 +1604,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        156
+        159
       ]
     ],
     "translation": ""
@@ -1731,7 +1760,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        193
+        196
       ]
     ],
     "translation": "atribuiu <0>{0}</0> ao cartão"
@@ -1983,7 +2012,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        442
+        461
       ]
     ],
     "translation": ""
@@ -2027,7 +2056,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        51
+        56
       ]
     ],
     "translation": "Quadro arquivado"
@@ -2099,7 +2128,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        181
+        190
       ]
     ],
     "translation": "Opções do quadro"
@@ -2123,7 +2152,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        52
+        57
       ]
     ],
     "translation": "Quadro desarquivado"
@@ -2263,7 +2292,7 @@
     "origin": [
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        94
+        137
       ]
     ],
     "translation": ""
@@ -2279,7 +2308,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        116
+        125
       ]
     ],
     "translation": ""
@@ -2339,7 +2368,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        432
+        451
       ]
     ],
     "translation": ""
@@ -2895,11 +2924,11 @@
       ],
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        125
+        168
       ],
       [
         "src/views/worklog/index.tsx",
-        247
+        313
       ]
     ],
     "translation": "Cancelar"
@@ -3099,11 +3128,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        324
+        327
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        338
+        341
       ]
     ],
     "translation": "alterou a data de vencimento para <0>{formattedDate}</0>"
@@ -3119,7 +3148,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        360
+        363
       ]
     ],
     "translation": ""
@@ -3347,7 +3376,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        447
+        466
       ]
     ],
     "translation": ""
@@ -3455,7 +3484,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        520
+        521
       ]
     ],
     "translation": ""
@@ -3503,7 +3532,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        145
+        148
       ]
     ],
     "translation": "concluiu um item da checklist"
@@ -3519,7 +3548,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        270
+        273
       ]
     ],
     "translation": "concluiu o item da checklist <0>{0}</0>"
@@ -3821,7 +3850,6 @@
     "translation": "Copiar membros"
   },
   "BDHFb0": {
-    "translation": "",
     "message": "Copy the rows from the ClickUp table and paste them below. Expected column order: name, website, domain expiry, domain, hosting, mail, renewal date, price, cost, payment status, notes. Rows that already exist (same name and website) are skipped.",
     "placeholders": {},
     "comments": [],
@@ -3830,7 +3858,8 @@
         "src/views/domains/components/DomainImportForm.tsx",
         24
       ]
-    ]
+    ],
+    "translation": ""
   },
   "7mrkyO": {
     "message": "Copy ticket ID",
@@ -3857,7 +3886,6 @@
     "translation": "Recursos principais"
   },
   "PEy2I0": {
-    "translation": "",
     "message": "Cost (₺)",
     "placeholders": {},
     "comments": [],
@@ -3866,7 +3894,8 @@
         "src/views/domains/components/DomainAccountForm.tsx",
         181
       ]
-    ]
+    ],
+    "translation": ""
   },
   "YVvRw1": {
     "message": "Couldn't save.",
@@ -4123,7 +4152,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        132
+        135
       ]
     ],
     "translation": "criou o cartão"
@@ -4307,7 +4336,7 @@
       ],
       [
         "src/views/worklog/index.tsx",
-        310
+        376
       ]
     ],
     "translation": ""
@@ -4323,7 +4352,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        306
+        372
       ]
     ],
     "translation": ""
@@ -4347,7 +4376,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        326
+        393
       ]
     ],
     "translation": ""
@@ -4439,13 +4468,12 @@
       ],
       [
         "src/views/worklog/index.tsx",
-        240
+        306
       ]
     ],
     "translation": "Excluir"
   },
   "Y2tU6I": {
-    "translation": "",
     "message": "Delete {0}",
     "placeholders": {
       "0": [
@@ -4458,7 +4486,8 @@
         "src/views/domains/index.tsx",
         538
       ]
-    ]
+    ],
+    "translation": ""
   },
   "ShjfSO": {
     "message": "Delete {title}",
@@ -4503,7 +4532,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        172
       ]
     ],
     "translation": "Excluir quadro"
@@ -4531,7 +4560,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        189
+        193
       ]
     ],
     "translation": "Excluir lista de verificação"
@@ -4543,7 +4572,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        752
+        747
       ]
     ],
     "translation": ""
@@ -4567,7 +4596,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        264
+        330
       ]
     ],
     "translation": ""
@@ -4603,7 +4632,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        747
+        742
       ]
     ],
     "translation": ""
@@ -4615,7 +4644,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        757
+        752
       ]
     ],
     "translation": ""
@@ -4627,7 +4656,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        163
+        172
       ]
     ],
     "translation": "Excluir modelo"
@@ -4671,7 +4700,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        142
+        145
       ]
     ],
     "translation": "excluiu uma checklist"
@@ -4683,7 +4712,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        147
+        150
       ]
     ],
     "translation": "excluiu um item da checklist"
@@ -4699,7 +4728,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        245
+        248
       ]
     ],
     "translation": "excluiu a checklist <0>{0}</0>"
@@ -4715,7 +4744,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        288
+        291
       ]
     ],
     "translation": "excluiu o item da checklist <0>{0}</0>"
@@ -4901,7 +4930,6 @@
     "translation": "Documentação"
   },
   "EoKe5U": {
-    "translation": "",
     "message": "Domain",
     "placeholders": {},
     "comments": [],
@@ -4914,10 +4942,10 @@
         "src/views/domains/index.tsx",
         410
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Q6M5aN": {
-    "translation": "",
     "message": "Domain expiry",
     "placeholders": {},
     "comments": [],
@@ -4930,10 +4958,10 @@
         "src/views/domains/index.tsx",
         409
       ]
-    ]
+    ],
+    "translation": ""
   },
   "AZ4xlc": {
-    "translation": "",
     "message": "Domains",
     "placeholders": {},
     "comments": [],
@@ -4950,10 +4978,10 @@
         "src/views/domains/index.tsx",
         294
       ]
-    ]
+    ],
+    "translation": ""
   },
   "hGSA9s": {
-    "translation": "",
     "message": "Domains | {0}",
     "placeholders": {
       "0": [
@@ -4970,7 +4998,8 @@
         "src/views/domains/index.tsx",
         289
       ]
-    ]
+    ],
+    "translation": ""
   },
   "vUr5JT": {
     "message": "Don't have an account? <0><1>Sign up</1></0>",
@@ -5171,7 +5200,7 @@
     "origin": [
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        109
+        152
       ]
     ],
     "translation": ""
@@ -5183,7 +5212,7 @@
     "origin": [
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        108
+        151
       ]
     ],
     "translation": ""
@@ -5205,7 +5234,6 @@
     "translation": "Editar"
   },
   "N6j2JH": {
-    "translation": "",
     "message": "Edit {0}",
     "placeholders": {
       "0": [
@@ -5218,7 +5246,8 @@
         "src/views/domains/index.tsx",
         528
       ]
-    ]
+    ],
+    "translation": ""
   },
   "tIdipJ": {
     "message": "Edit board URL",
@@ -5227,7 +5256,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        111
+        116
       ],
       [
         "src/views/board/components/UpdateBoardSlugForm.tsx",
@@ -5255,7 +5284,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        256
+        322
       ]
     ],
     "translation": ""
@@ -5799,7 +5828,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        337
+        407
       ]
     ],
     "translation": ""
@@ -6181,7 +6210,6 @@
     "translation": "Filtrar"
   },
   "VLqHTs": {
-    "translation": "",
     "message": "Filter by payment status",
     "placeholders": {},
     "comments": [],
@@ -6190,7 +6218,8 @@
         "src/views/domains/index.tsx",
         378
       ]
-    ]
+    ],
+    "translation": ""
   },
   "NKRuA7": {
     "message": "Filter by person",
@@ -6199,7 +6228,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        334
+        404
       ]
     ],
     "translation": ""
@@ -6605,7 +6634,6 @@
     "translation": ""
   },
   "sgd2ul": {
-    "translation": "",
     "message": "Go to domains",
     "placeholders": {},
     "comments": [],
@@ -6614,7 +6642,8 @@
         "src/components/SideNavigation.tsx",
         171
       ]
-    ]
+    ],
+    "translation": ""
   },
   "XEoGkQ": {
     "message": "Go to homepage",
@@ -6739,7 +6768,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        410
+        429
       ]
     ],
     "translation": ""
@@ -6751,7 +6780,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        416
+        435
       ]
     ],
     "translation": ""
@@ -6763,7 +6792,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        422
+        441
       ]
     ],
     "translation": ""
@@ -6775,7 +6804,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        533
+        534
       ]
     ],
     "translation": ""
@@ -6841,7 +6870,6 @@
     "translation": "Hospede o Kan em sua própria infraestrutura. Ideal para organizações que precisam de controle total sobre seus dados."
   },
   "fFtUGj": {
-    "translation": "",
     "message": "Hosting",
     "placeholders": {},
     "comments": [],
@@ -6854,7 +6882,8 @@
         "src/views/domains/index.tsx",
         411
       ]
-    ]
+    ],
+    "translation": ""
   },
   "WI4eGo": {
     "message": "How do I get a custom URL?",
@@ -7053,7 +7082,6 @@
     "translation": "Falha na importação"
   },
   "j7lw5u": {
-    "translation": "",
     "message": "Import from ClickUp",
     "placeholders": {},
     "comments": [],
@@ -7066,7 +7094,8 @@
         "src/views/domains/index.tsx",
         336
       ]
-    ]
+    ],
+    "translation": ""
   },
   "rRM7r0": {
     "message": "Import your Trello boards and hit the ground running.",
@@ -7791,7 +7820,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        727
+        730
       ]
     ],
     "translation": "Carregar mais atividades"
@@ -7803,7 +7832,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        726
+        729
       ]
     ],
     "translation": ""
@@ -7827,7 +7856,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        724
+        727
       ]
     ],
     "translation": "Carregando..."
@@ -7917,7 +7946,6 @@
     "translation": "magic link"
   },
   "uYWUqA": {
-    "translation": "",
     "message": "Mail",
     "placeholders": {},
     "comments": [],
@@ -7930,7 +7958,8 @@
         "src/views/domains/index.tsx",
         412
       ]
-    ]
+    ],
+    "translation": ""
   },
   "DbZgsJ": {
     "message": "Make template",
@@ -7939,7 +7968,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        100
+        105
       ]
     ],
     "translation": "Criar modelo"
@@ -7967,7 +7996,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        146
+        149
       ]
     ],
     "translation": "marcou um item da checklist como incompleto"
@@ -7983,7 +8012,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        279
+        282
       ]
     ],
     "translation": "marcou o item da checklist <0>{0}</0> como incompleto"
@@ -8047,11 +8076,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        61
+        64
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        96
+        99
       ],
       [
         "src/views/members/index.tsx",
@@ -8168,6 +8197,18 @@
     ],
     "translation": "Segunda-feira"
   },
+  "HajiZl": {
+    "translation": "",
+    "message": "Month",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/worklog/index.tsx",
+        396
+      ]
+    ]
+  },
   "+8Nek/": {
     "message": "Monthly",
     "placeholders": {},
@@ -8255,7 +8296,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        143
+        152
       ]
     ],
     "translation": "Mover para workspace"
@@ -8274,7 +8315,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        173
+        176
       ]
     ],
     "translation": "moveu o cartão de <0>{0}</0> para <1>{1}</1>"
@@ -8286,7 +8327,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        135
+        138
       ]
     ],
     "translation": "moveu o cartão para outra lista"
@@ -8448,7 +8489,6 @@
     "translation": "Nova checklist"
   },
   "8pK+Uz": {
-    "translation": "",
     "message": "New domain",
     "placeholders": {},
     "comments": [],
@@ -8457,7 +8497,8 @@
         "src/views/domains/index.tsx",
         336
       ]
-    ]
+    ],
+    "translation": ""
   },
   "WYwN1G": {
     "message": "New import",
@@ -8606,7 +8647,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        367
+        215
       ]
     ],
     "translation": ""
@@ -8619,6 +8660,10 @@
       [
         "src/views/board/components/CalendarView.tsx",
         319
+      ],
+      [
+        "src/views/worklog/index.tsx",
+        218
       ]
     ],
     "translation": "Próximo mês"
@@ -8642,7 +8687,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        367
+        217
       ]
     ],
     "translation": ""
@@ -8718,7 +8763,7 @@
     "origin": [
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        97
+        140
       ]
     ],
     "translation": ""
@@ -8754,7 +8799,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        713
+        716
       ]
     ],
     "translation": ""
@@ -8784,7 +8829,6 @@
     "translation": "Nenhuma data"
   },
   "yjBnLY": {
-    "translation": "",
     "message": "No domains match your filters.",
     "placeholders": {},
     "comments": [],
@@ -8793,10 +8837,10 @@
         "src/views/domains/index.tsx",
         554
       ]
-    ]
+    ],
+    "translation": ""
   },
   "8s7KAc": {
-    "translation": "",
     "message": "No domains yet. Add one, or import your list from ClickUp.",
     "placeholders": {},
     "comments": [],
@@ -8805,7 +8849,8 @@
         "src/views/domains/index.tsx",
         401
       ]
-    ]
+    ],
+    "translation": ""
   },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
@@ -8826,7 +8871,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        461
+        552
       ]
     ],
     "translation": ""
@@ -8932,7 +8977,6 @@
     "translation": "Nenhuma função encontrada para este workspace ainda."
   },
   "586DJb": {
-    "translation": "",
     "message": "No status",
     "placeholders": {},
     "comments": [],
@@ -8941,7 +8985,8 @@
         "src/views/domains/components/DomainAccountForm.tsx",
         169
       ]
-    ]
+    ],
+    "translation": ""
   },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
@@ -8956,7 +9001,6 @@
     "translation": "Nenhum webhook configurado. Adicione um webhook para receber notificações."
   },
   "IYb3i6": {
-    "translation": "",
     "message": "Not approved – to be cancelled",
     "placeholders": {},
     "comments": [],
@@ -8965,10 +9009,10 @@
         "src/views/domains/components/PaymentStatusBadge.tsx",
         19
       ]
-    ]
+    ],
+    "translation": ""
   },
   "1DBGsz": {
-    "translation": "",
     "message": "Notes",
     "placeholders": {},
     "comments": [],
@@ -8981,7 +9025,8 @@
         "src/views/domains/index.tsx",
         416
       ]
-    ]
+    ],
+    "translation": ""
   },
   "UjTmsb": {
     "message": "Nothing has been logged for this day yet.",
@@ -8990,7 +9035,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        422
+        513
       ]
     ],
     "translation": ""
@@ -9002,7 +9047,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        423
+        514
       ]
     ],
     "translation": ""
@@ -9080,7 +9125,6 @@
     "translation": "Depois de excluir seu workspace, não há como voltar atrás. Esta ação não pode ser desfeita."
   },
   "BHVsgQ": {
-    "translation": "",
     "message": "Only workspace admins can view this page.",
     "placeholders": {},
     "comments": [],
@@ -9089,7 +9133,8 @@
         "src/views/domains/index.tsx",
         280
       ]
-    ]
+    ],
+    "translation": ""
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -9114,6 +9159,22 @@
       ]
     ],
     "translation": "Abrir atalhos de teclado"
+  },
+  "Sdfccf": {
+    "translation": "",
+    "message": "Open plan for {0}",
+    "placeholders": {
+      "0": [
+        "format(day, \"d MMMM yyyy\", { locale: dateLocale })"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/worklog/components/WorkLogMonthCalendar.tsx",
+        78
+      ]
+    ]
   },
   "v+Wp++": {
     "message": "Open source",
@@ -9170,7 +9231,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        437
+        456
       ]
     ],
     "translation": ""
@@ -9304,7 +9365,6 @@
     "translation": ""
   },
   "v4nCHK": {
-    "translation": "",
     "message": "Paid",
     "placeholders": {},
     "comments": [],
@@ -9313,7 +9373,8 @@
         "src/views/domains/components/PaymentStatusBadge.tsx",
         15
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Uworke": {
     "message": "Part-time",
@@ -9412,7 +9473,6 @@
     "translation": "As senhas não coincidem"
   },
   "m/oxkG": {
-    "translation": "",
     "message": "Paste rows here",
     "placeholders": {},
     "comments": [],
@@ -9421,7 +9481,8 @@
         "src/views/domains/components/DomainImportForm.tsx",
         31
       ]
-    ]
+    ],
+    "translation": ""
   },
   "URAE3q": {
     "message": "Paused",
@@ -9452,7 +9513,6 @@
     "translation": "Frequência de pagamento"
   },
   "MTQqrg": {
-    "translation": "",
     "message": "Payment status",
     "placeholders": {},
     "comments": [],
@@ -9461,7 +9521,8 @@
         "src/views/domains/components/DomainAccountForm.tsx",
         163
       ]
-    ]
+    ],
+    "translation": ""
   },
   "UbRKMZ": {
     "message": "Pending",
@@ -9594,7 +9655,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        375
+        445
       ]
     ],
     "translation": ""
@@ -9790,7 +9851,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        74
+        79
       ],
       [
         "src/views/board/components/NewCardForm.tsx",
@@ -9842,11 +9903,11 @@
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        73
+        76
       ],
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        101
+        104
       ],
       [
         "src/views/card/components/ChecklistNameInput.tsx",
@@ -9854,7 +9915,7 @@
       ],
       [
         "src/views/card/components/Checklists.tsx",
-        94
+        98
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -9894,11 +9955,11 @@
       ],
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        106
+        84
       ],
       [
         "src/views/card/components/NewCommentForm.tsx",
-        43
+        48
       ],
       [
         "src/views/card/components/PrioritySelector.tsx",
@@ -9986,7 +10047,7 @@
       ],
       [
         "src/views/worklog/index.tsx",
-        94
+        114
       ]
     ],
     "translation": "Por favor, tente novamente mais tarde ou entre em contato com o suporte ao cliente."
@@ -10066,7 +10127,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        356
+        209
       ]
     ],
     "translation": ""
@@ -10079,6 +10140,10 @@
       [
         "src/views/board/components/CalendarView.tsx",
         302
+      ],
+      [
+        "src/views/worklog/index.tsx",
+        212
       ]
     ],
     "translation": "Mês anterior"
@@ -10090,13 +10155,12 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        356
+        211
       ]
     ],
     "translation": ""
   },
   "a7u1N9": {
-    "translation": "",
     "message": "Price",
     "placeholders": {},
     "comments": [],
@@ -10105,10 +10169,10 @@
         "src/views/domains/index.tsx",
         414
       ]
-    ]
+    ],
+    "translation": ""
   },
   "rImivA": {
-    "translation": "",
     "message": "Price (₺)",
     "placeholders": {},
     "comments": [],
@@ -10117,7 +10181,8 @@
         "src/views/domains/components/DomainAccountForm.tsx",
         177
       ]
-    ]
+    ],
+    "translation": ""
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -10410,7 +10475,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        152
+        161
       ]
     ],
     "translation": "Remover dos favoritos"
@@ -10453,7 +10518,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        124
+        127
       ]
     ],
     "translation": "removeu {0} etiquetas: <0>{labelList}</0>"
@@ -10465,7 +10530,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        137
+        140
       ]
     ],
     "translation": "removeu uma etiqueta do cartão"
@@ -10477,7 +10542,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        139
+        142
       ]
     ],
     "translation": "removeu um membro do cartão"
@@ -10489,7 +10554,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        149
+        152
       ]
     ],
     "translation": "removeu um anexo"
@@ -10505,7 +10570,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        309
+        312
       ]
     ],
     "translation": "removeu um anexo <0>{0}</0>"
@@ -10517,7 +10582,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        63
+        68
       ]
     ],
     "translation": "Removido dos favoritos"
@@ -10533,7 +10598,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        221
+        224
       ]
     ],
     "translation": "removeu a etiqueta <0>{0}</0>"
@@ -10545,11 +10610,11 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        152
+        155
       ],
       [
         "src/views/card/components/ActivityList.tsx",
-        345
+        348
       ]
     ],
     "translation": "removeu a data de vencimento"
@@ -10561,7 +10626,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        155
+        158
       ]
     ],
     "translation": ""
@@ -10573,7 +10638,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        141
+        144
       ]
     ],
     "translation": "renomeou uma lista de verificação"
@@ -10589,7 +10654,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        237
+        240
       ]
     ],
     "translation": "renomeou a lista de verificação <0>{0}</0>"
@@ -10605,13 +10670,12 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        261
+        264
       ]
     ],
     "translation": "renomeou o item da lista de verificação para <0>{0}</0>"
   },
   "oQjB9l": {
-    "translation": "",
     "message": "Renewal date",
     "placeholders": {},
     "comments": [],
@@ -10624,7 +10688,8 @@
         "src/views/domains/index.tsx",
         413
       ]
-    ]
+    ],
+    "translation": ""
   },
   "YOzD/a": {
     "message": "Replace image",
@@ -10741,7 +10806,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        157
+        160
       ]
     ],
     "translation": ""
@@ -10757,7 +10822,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        183
+        186
       ]
     ],
     "translation": ""
@@ -10823,7 +10888,6 @@
     "translation": "Função atualizada"
   },
   "qXd0qX": {
-    "translation": "",
     "message": "Rows to import",
     "placeholders": {},
     "comments": [],
@@ -10832,7 +10896,8 @@
         "src/views/domains/components/DomainImportForm.tsx",
         32
       ]
-    ]
+    ],
+    "translation": ""
   },
   "vAR/I8": {
     "message": "Run on your own infrastructure",
@@ -10893,7 +10958,7 @@
       ],
       [
         "src/views/worklog/index.tsx",
-        192
+        260
       ]
     ],
     "translation": "Salvar"
@@ -10987,7 +11052,6 @@
     "translation": "Pesquisar quadros e cartões..."
   },
   "h87y+2": {
-    "translation": "",
     "message": "Search domains, providers, notes…",
     "placeholders": {},
     "comments": [],
@@ -10996,7 +11060,8 @@
         "src/views/domains/index.tsx",
         369
       ]
-    ]
+    ],
+    "translation": ""
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -11193,7 +11258,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        190
+        193
       ]
     ],
     "translation": "autoatribuiu o cartão"
@@ -11325,7 +11390,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        150
+        153
       ]
     ],
     "translation": "definiu a data de vencimento"
@@ -11337,7 +11402,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        153
+        156
       ]
     ],
     "translation": ""
@@ -11353,7 +11418,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        351
+        354
       ]
     ],
     "translation": ""
@@ -11489,7 +11554,7 @@
     "origin": [
       [
         "src/views/card/index.tsx",
-        534
+        535
       ]
     ],
     "translation": ""
@@ -11773,7 +11838,7 @@
       ],
       [
         "src/views/worklog/index.tsx",
-        93
+        113
       ]
     ],
     "translation": ""
@@ -11893,7 +11958,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        65
+        70
       ]
     ],
     "translation": "Enviar"
@@ -11905,7 +11970,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        97
+        105
       ]
     ],
     "translation": "Enviar comentário"
@@ -12021,7 +12086,7 @@
     "origin": [
       [
         "src/components/Editor.tsx",
-        454
+        473
       ]
     ],
     "translation": ""
@@ -12305,7 +12370,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        54
+        59
       ]
     ],
     "translation": "O quadro foi arquivado."
@@ -12333,7 +12398,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        55
+        60
       ]
     ],
     "translation": "O quadro foi desarquivado."
@@ -12729,6 +12794,18 @@
     ],
     "translation": "ID do ticket copiado para a área de transferência"
   },
+  "jq+d/9": {
+    "translation": "",
+    "message": "Tip: Enter adds a new item, Cmd/Ctrl + Enter saves.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/worklog/index.tsx",
+        477
+      ]
+    ]
+  },
   "Rf+r8d": {
     "message": "Tip: press Cmd/Ctrl + Enter to save.",
     "placeholders": {},
@@ -12739,7 +12816,8 @@
         406
       ]
     ],
-    "translation": ""
+    "translation": "",
+    "obsolete": true
   },
   "MHrjPM": {
     "message": "Title",
@@ -12792,7 +12870,7 @@
       ],
       [
         "src/views/worklog/index.tsx",
-        384
+        454
       ]
     ],
     "translation": "Hoje"
@@ -12832,7 +12910,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        390
+        460
       ]
     ],
     "translation": ""
@@ -12932,7 +13010,7 @@
     "origin": [
       [
         "src/views/card/components/NewChecklistItemForm.tsx",
-        105
+        83
       ]
     ],
     "translation": "Não foi possível adicionar item da checklist"
@@ -12944,7 +13022,7 @@
     "origin": [
       [
         "src/views/card/components/NewCommentForm.tsx",
-        42
+        47
       ]
     ],
     "translation": "Não foi possível adicionar comentário"
@@ -13144,7 +13222,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        100
+        103
       ]
     ],
     "translation": "Não foi possível excluir item da checklist"
@@ -13244,7 +13322,7 @@
     "origin": [
       [
         "src/views/card/components/Checklists.tsx",
-        93
+        97
       ]
     ],
     "translation": "Não foi possível reordenar o item da checklist"
@@ -13320,7 +13398,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        73
+        78
       ]
     ],
     "translation": "Não foi possível atualizar o quadro"
@@ -13384,7 +13462,7 @@
     "origin": [
       [
         "src/views/card/components/ChecklistItemRow.tsx",
-        72
+        75
       ]
     ],
     "translation": "Não foi possível atualizar o item da checklist"
@@ -13516,7 +13594,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        132
+        141
       ]
     ],
     "translation": "Desarquivar quadro"
@@ -13532,7 +13610,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        204
+        207
       ]
     ],
     "translation": "removeu a atribuição de <0>{0}</0> do cartão"
@@ -13544,7 +13622,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        201
+        204
       ]
     ],
     "translation": "removeu a própria atribuição do cartão"
@@ -13792,7 +13870,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        144
+        147
       ]
     ],
     "translation": "atualizou um item da checklist"
@@ -13804,7 +13882,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        134
+        137
       ]
     ],
     "translation": "atualizou a descrição"
@@ -13816,7 +13894,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        151
+        154
       ]
     ],
     "translation": "atualizou a data de vencimento"
@@ -13828,7 +13906,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        154
+        157
       ]
     ],
     "translation": ""
@@ -13840,7 +13918,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        133
+        136
       ]
     ],
     "translation": "atualizou o título"
@@ -13856,7 +13934,7 @@
     "origin": [
       [
         "src/views/card/components/ActivityList.tsx",
-        165
+        168
       ]
     ],
     "translation": "atualizou o título para <0>{0}</0>"
@@ -14032,7 +14110,7 @@
     "origin": [
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        114
+        157
       ]
     ],
     "translation": ""
@@ -14374,7 +14452,6 @@
     "translation": "Webhooks"
   },
   "On0aF2": {
-    "translation": "",
     "message": "Website",
     "placeholders": {},
     "comments": [],
@@ -14383,7 +14460,8 @@
         "src/views/domains/components/DomainAccountForm.tsx",
         142
       ]
-    ]
+    ],
+    "translation": ""
   },
   "zx4BuL": {
     "message": "Week",
@@ -14392,7 +14470,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        326
+        395
       ]
     ],
     "translation": ""
@@ -14428,11 +14506,7 @@
     "origin": [
       [
         "src/views/worklog/components/WorkLogEntryForm.tsx",
-        86
-      ],
-      [
-        "src/views/worklog/components/WorkLogEntryForm.tsx",
-        87
+        130
       ]
     ],
     "translation": ""
@@ -14448,6 +14522,18 @@
       ]
     ],
     "translation": "Qual licença você está usando?"
+  },
+  "dBO2kj": {
+    "translation": "",
+    "message": "What's on the plan? One item per line",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/worklog/components/WorkLogEntryForm.tsx",
+        129
+      ]
+    ]
   },
   "H5G+qG": {
     "message": "What's the difference between Kan and Trello?",
@@ -14812,7 +14898,7 @@
     "origin": [
       [
         "src/views/worklog/index.tsx",
-        441
+        532
       ]
     ],
     "translation": ""

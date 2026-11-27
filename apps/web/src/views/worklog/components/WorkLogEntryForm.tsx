@@ -1,8 +1,14 @@
 import { t } from "@lingui/core/macro";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import Button from "~/components/Button";
-import { formatDuration, parseDuration } from "../utils";
+import {
+  BULLET,
+  continueBulletList,
+  formatDuration,
+  parseDuration,
+  toBulletItems,
+} from "../utils";
 
 export interface WorkLogFormValues {
   content: string;
@@ -31,6 +37,28 @@ export function WorkLogEntryForm({
   autoFocus?: boolean;
 }) {
   const [content, setContent] = useState(initialValues?.content ?? "");
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  // Typing into an empty plan starts a bullet list; Enter adds the next bullet
+  const handleContentChange = (value: string) => {
+    if (content === "" && value.trim() !== "" && !value.startsWith(BULLET)) {
+      setContent(BULLET + value.trimStart());
+      return;
+    }
+    setContent(value);
+  };
+
+  const handleBulletEnter = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    const el = e.currentTarget;
+    if (el.selectionStart !== el.selectionEnd) return;
+    const next = continueBulletList(content, el.selectionStart);
+    if (!next) return;
+    e.preventDefault();
+    setContent(next.value);
+    requestAnimationFrame(() => {
+      textareaRef.current?.setSelectionRange(next.cursor, next.cursor);
+    });
+  };
   const [duration, setDuration] = useState(
     initialValues?.durationMinutes
       ? formatDuration(initialValues.durationMinutes)
@@ -42,13 +70,18 @@ export function WorkLogEntryForm({
 
   const parsedDuration = parseDuration(duration);
   const durationInvalid = parsedDuration === undefined;
-  const canSubmit = content.trim().length > 0 && !durationInvalid;
+  const bulletItems = toBulletItems(content);
+  const canSubmit = bulletItems.length > 0 && !durationInvalid;
+  // Saved as one "• item" per line, without empty bullets
+  const normalizedContent = content.includes(BULLET.trim())
+    ? bulletItems.map((item) => BULLET + item).join("\n")
+    : content.trim();
 
   const submit = async () => {
     if (!canSubmit || isSubmitting) return;
     try {
       await onSubmit({
-        content: content.trim(),
+        content: normalizedContent,
         durationMinutes: parsedDuration ?? null,
         boardPublicId: boardPublicId || null,
       });
@@ -72,18 +105,28 @@ export function WorkLogEntryForm({
     >
       <textarea
         value={content}
-        onChange={(e) => setContent(e.target.value)}
+        ref={textareaRef}
+        onChange={(e) => handleContentChange(e.target.value)}
         onKeyDown={(e) => {
           if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
             void submit();
+            return;
+          }
+          if (
+            e.key === "Enter" &&
+            !e.shiftKey &&
+            !e.altKey &&
+            !e.nativeEvent.isComposing
+          ) {
+            handleBulletEnter(e);
           }
           if (e.key === "Escape" && onCancel) onCancel();
         }}
-        rows={3}
+        rows={4}
         autoFocus={autoFocus}
         maxLength={5000}
-        placeholder={t`What did you work on?`}
+        placeholder={t`What's on the plan? One item per line`}
         aria-label={t`What did you work on?`}
         className={`${fieldClassName} resize-y`}
       />

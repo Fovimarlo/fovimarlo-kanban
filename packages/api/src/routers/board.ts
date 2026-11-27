@@ -705,7 +705,8 @@ export const boardRouter = createTRPCRouter({
           code: "NOT_FOUND",
         });
 
-      await assertPermission(ctx.db, userId, board.workspaceId, "board:edit");
+      // Anyone who can work on cards (members, not guests) may change the brand image
+      await assertPermission(ctx.db, userId, board.workspaceId, "card:edit");
 
       const previousKey = board.backgroundImageKey;
 

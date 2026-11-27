@@ -87,7 +87,8 @@ export default withRateLimit(
       }
 
       try {
-        await assertPermission(db, user.id, board.workspaceId, "board:edit");
+        // Anyone who can work on cards (members, not guests) may change the brand image
+        await assertPermission(db, user.id, board.workspaceId, "card:edit");
       } catch {
         return res.status(403).json({ error: "Permission denied" });
       }

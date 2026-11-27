@@ -6,6 +6,7 @@ import type { WorkspaceMember } from "~/components/Editor";
 import Editor from "~/components/Editor";
 import LoadingSpinner from "~/components/LoadingSpinner";
 import { Tooltip } from "~/components/Tooltip";
+import { useDraft } from "~/hooks/useDraft";
 import { usePermissions } from "~/hooks/usePermissions";
 import { usePopup } from "~/providers/popup";
 import { api } from "~/utils/api";
@@ -27,14 +28,18 @@ const NewCommentForm = ({
   const utils = api.useUtils();
   const { showPopup } = usePopup();
   const { canCreateComment } = usePermissions();
+  // Unsent comments are kept per card, so they survive navigating away
+  const draft = useDraft(`comment:${cardPublicId}`);
   const { handleSubmit, setValue, watch, reset } = useForm<FormValues>({
-    values: {
-      comment: "",
+    defaultValues: {
+      comment: draft.initialValue,
     },
   });
 
   const addCommentMutation = api.card.addComment.useMutation({
     onSuccess: (comment) => {
+      draft.clear();
+      reset({ comment: "" });
       onCommentCreated?.(comment.publicId);
     },
     onError: (_error, _newList) => {
@@ -45,7 +50,7 @@ const NewCommentForm = ({
       });
     },
     onSettled: async () => {
-      reset();
+      // On error the comment stays in the editor (and draft) so it isn't lost
       await invalidateCard(utils, cardPublicId);
     },
   });
@@ -83,7 +88,10 @@ const NewCommentForm = ({
     >
       <Editor
         content={watch("comment")}
-        onChange={(value) => setValue("comment", value)}
+        onChange={(value) => {
+          setValue("comment", value);
+          draft.save(value);
+        }}
         onSubmit={handleSubmit(onSubmit)}
         workspaceMembers={workspaceMembers}
         enableYouTubeEmbed={false}

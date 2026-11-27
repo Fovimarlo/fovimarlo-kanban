@@ -16,6 +16,7 @@ import { t } from "@lingui/core/macro";
 import { useMemo } from "react";
 import { HiPlus, HiXMark } from "react-icons/hi2";
 
+import type { WorkspaceMember } from "~/components/Editor";
 import CircularProgress from "~/components/CircularProgress";
 import { useModal } from "~/providers/modal";
 import { usePopup } from "~/providers/popup";
@@ -43,6 +44,8 @@ interface ChecklistsProps {
   activeChecklistForm?: string | null;
   setActiveChecklistForm?: (id: string | null) => void;
   viewOnly?: boolean;
+  /** Members that can be @-mentioned in checklist items */
+  workspaceMembers?: WorkspaceMember[];
 }
 
 export default function Checklists({
@@ -51,6 +54,7 @@ export default function Checklists({
   activeChecklistForm,
   setActiveChecklistForm,
   viewOnly = false,
+  workspaceMembers,
 }: ChecklistsProps) {
   const { openModal } = useModal();
   const { showPopup } = usePopup();
@@ -241,6 +245,7 @@ export default function Checklists({
                           setActiveChecklistForm?.(checklist.publicId)
                         }
                         viewOnly={viewOnly}
+                        workspaceMembers={workspaceMembers}
                       />
                     ))}
                   </div>
@@ -252,6 +257,7 @@ export default function Checklists({
                       cardPublicId={cardPublicId}
                       onCancel={() => setActiveChecklistForm?.(null)}
                       readOnly={viewOnly}
+                      workspaceMembers={workspaceMembers}
                     />
                   </div>
                 )}

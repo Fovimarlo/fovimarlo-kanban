@@ -10,12 +10,14 @@ import { twMerge } from "tailwind-merge";
 import type { CardPriority } from "@kan/shared/constants";
 
 import Avatar from "~/components/Avatar";
-import Badge from "~/components/Badge";
 import CircularProgress from "~/components/CircularProgress";
 import LabelIcon from "~/components/LabelIcon";
 import PriorityBadge from "~/components/PriorityBadge";
 import { useLocalisation } from "~/hooks/useLocalisation";
 import { getAvatarUrl } from "~/utils/helpers";
+import { withAlpha } from "~/utils/labelColours";
+
+const DEFAULT_LABEL_COLOUR = "#3730a3";
 
 const Card = ({
   title,
@@ -71,9 +73,19 @@ const Card = ({
     description && description.replace(/<[^>]*>/g, "").trim().length > 0;
   const hasAttachments = attachments && attachments.length > 0;
   const hasDueDate = !!dueDate;
+  // The first label colours the card's edge so its state is visible at a glance
+  const accentColour = labels[0]
+    ? (labels[0].colourCode ?? DEFAULT_LABEL_COLOUR)
+    : null;
 
   return (
-    <div className="flex flex-col overflow-hidden rounded-md border border-light-200 bg-light-50 px-3 py-2 text-sm text-neutral-900 dark:border-dark-200 dark:bg-dark-200 dark:text-dark-1000 dark:hover:bg-dark-300">
+    <div
+      className={twMerge(
+        "flex flex-col overflow-hidden rounded-md border border-light-200 bg-light-50 px-3 py-2 text-sm text-neutral-900 dark:border-dark-200 dark:bg-dark-200 dark:text-dark-1000 dark:hover:bg-dark-300",
+        accentColour && "border-l-4 pl-2.5",
+      )}
+      style={accentColour ? { borderLeftColor: accentColour } : undefined}
+    >
       {(ticketNumber ?? priority) && (
         <div className="mb-1 flex items-center justify-between gap-2">
           <span className="text-xs text-light-700 dark:text-dark-800">
@@ -91,14 +103,26 @@ const Card = ({
       hasDueDate ||
       hasAttachments ? (
         <div className="mt-2 flex flex-col justify-end">
-          <div className="space-x-0.5">
-            {labels.map((label) => (
-              <Badge
-                value={label.name}
-                iconLeft={<LabelIcon colourCode={label.colourCode} />}
-              />
-            ))}
-          </div>
+          {labels.length > 0 && (
+            <div className="flex flex-wrap gap-1">
+              {labels.map((label, i) => {
+                const colour = label.colourCode ?? DEFAULT_LABEL_COLOUR;
+                return (
+                  <span
+                    key={`${label.name}-${i}`}
+                    className="inline-flex max-w-full items-center gap-x-1.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold text-neutral-800 dark:text-dark-1000"
+                    style={{
+                      backgroundColor: withAlpha(colour, 0.18),
+                      borderColor: withAlpha(colour, 0.55),
+                    }}
+                  >
+                    <LabelIcon colourCode={colour} />
+                    <span className="truncate">{label.name}</span>
+                  </span>
+                );
+              })}
+            </div>
+          )}
           <div className="mt-2 flex items-center justify-between gap-1">
             <div className="flex items-center gap-2">
               {hasDescription && (

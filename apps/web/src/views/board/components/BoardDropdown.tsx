@@ -37,8 +37,13 @@ export default function BoardDropdown({
   const router = useRouter();
   const { openModal } = useModal();
   const { showPopup } = usePopup();
-  const { canEditBoard, canDeleteBoard, canCreateBoard, canArchiveBoard } =
-    usePermissions();
+  const {
+    canEditBoard,
+    canEditCard,
+    canDeleteBoard,
+    canCreateBoard,
+    canArchiveBoard,
+  } = usePermissions();
   const utils = api.useUtils();
 
   const updateBoard = api.board.update.useMutation({
@@ -112,6 +117,10 @@ export default function BoardDropdown({
             action: () => openModal("UPDATE_BOARD_SLUG"),
             icon: <HiLink className="h-[16px] w-[16px] text-dark-900" />,
           },
+        ]
+      : []),
+    ...(!isTemplate && canEditCard
+      ? [
           {
             label: t`Brand image`,
             action: () => openModal("BOARD_BACKGROUND"),

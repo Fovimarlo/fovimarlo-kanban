@@ -16,3 +16,20 @@ export const resolveLabelColour = (
     }
   );
 };
+
+/** Converts a hex colour ("#abc" or "#aabbcc") to rgba with the given alpha. */
+export const withAlpha = (hex: string, alpha: number): string => {
+  const match = /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(hex.trim());
+  if (!match?.[1]) return hex;
+  const digits =
+    match[1].length === 3
+      ? match[1]
+          .split("")
+          .map((d) => d + d)
+          .join("")
+      : match[1];
+  const r = parseInt(digits.slice(0, 2), 16);
+  const g = parseInt(digits.slice(2, 4), 16);
+  const b = parseInt(digits.slice(4, 6), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+};

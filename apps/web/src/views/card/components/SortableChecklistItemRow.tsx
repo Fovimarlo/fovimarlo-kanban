@@ -1,6 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 
+import type { WorkspaceMember } from "~/components/Editor";
 import ChecklistItemRow from "./ChecklistItemRow";
 
 interface ChecklistItem {
@@ -15,6 +16,7 @@ interface SortableChecklistItemRowProps {
   cardPublicId: string;
   onCreateNewItem: () => void;
   viewOnly: boolean;
+  workspaceMembers?: WorkspaceMember[];
 }
 
 export default function SortableChecklistItemRow({
@@ -22,6 +24,7 @@ export default function SortableChecklistItemRow({
   cardPublicId,
   onCreateNewItem,
   viewOnly,
+  workspaceMembers,
 }: SortableChecklistItemRowProps) {
   const {
     attributes,
@@ -47,6 +50,7 @@ export default function SortableChecklistItemRow({
         cardPublicId={cardPublicId}
         onCreateNewItem={onCreateNewItem}
         viewOnly={viewOnly}
+        workspaceMembers={workspaceMembers}
         dragHandleAttributes={attributes}
         dragHandleListeners={listeners}
         isDragging={isDragging}

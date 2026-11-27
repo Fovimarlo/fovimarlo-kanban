@@ -125,6 +125,7 @@ describe("sendMentionEmails", () => {
         boardName: "A board",
         cardTitle: "A card",
         cardUrl: "https://kan.example.com/cards/card-public-id",
+        source: "comment",
       },
     );
     expect(mocks.createNotification).toHaveBeenCalledWith(db, {

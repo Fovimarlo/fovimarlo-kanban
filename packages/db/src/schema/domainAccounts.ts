@@ -11,15 +11,13 @@ import {
   varchar,
 } from "drizzle-orm/pg-core";
 
+import type { DomainPaymentStatus } from "@kan/shared/constants";
+
 import { users } from "./users";
 import { workspaces } from "./workspaces";
 
-export const domainPaymentStatuses = [
-  "paid",
-  "requested",
-  "cancelling",
-] as const;
-export type DomainPaymentStatus = (typeof domainPaymentStatuses)[number];
+export { domainPaymentStatuses } from "@kan/shared/constants";
+export type { DomainPaymentStatus } from "@kan/shared/constants";
 
 /**
  * Client domain / hosting accounts managed by the workspace (admin only).

@@ -8,6 +8,7 @@ import { HiXMark } from "react-icons/hi2";
 import { RiDraggable } from "react-icons/ri";
 import { twMerge } from "tailwind-merge";
 
+import type { WorkspaceMember } from "~/components/Editor";
 import PlainTextEditor from "~/components/PlainTextEditor";
 import { usePopup } from "~/providers/popup";
 import { api } from "~/utils/api";
@@ -26,6 +27,7 @@ interface ChecklistItemRowProps {
   dragHandleAttributes?: DraggableAttributes;
   dragHandleListeners?: DraggableSyntheticListeners;
   isDragging?: boolean;
+  workspaceMembers?: WorkspaceMember[];
 }
 
 export default function ChecklistItemRow({
@@ -36,6 +38,7 @@ export default function ChecklistItemRow({
   dragHandleAttributes,
   dragHandleListeners,
   isDragging = false,
+  workspaceMembers = [],
 }: ChecklistItemRowProps) {
   const utils = api.useUtils();
   const { showPopup } = usePopup();
@@ -174,6 +177,7 @@ export default function ChecklistItemRow({
           content={item.title}
           readOnly={viewOnly}
           placeholder={t`Add details...`}
+          mentionMembers={workspaceMembers}
           onBlur={commitTitle}
           onEnter={(plain) => {
             commitTitle(plain);

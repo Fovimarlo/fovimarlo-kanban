@@ -4,9 +4,10 @@ import { z } from "zod";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
 import * as checklistRepo from "@kan/db/repository/checklist.repo";
-import { stripHtml } from "@kan/shared/utils";
+import { checklistTextToHtml, stripHtml } from "@kan/shared/utils";
 
 import { createTRPCRouter, protectedProcedure } from "../trpc";
+import { sendMentionEmails } from "../utils/notifications";
 import { assertPermission } from "../utils/permissions";
 
 const checklistSchema = z.object({
@@ -273,6 +274,15 @@ export const checklistRouter = createTRPCRouter({
         createdBy: userId,
       });
 
+      void sendMentionEmails({
+        db: ctx.db,
+        cardPublicId: checklist.card.publicId,
+        previousHtml: null,
+        nextHtml: checklistTextToHtml(newChecklistItem.title),
+        commenterUserId: userId,
+        source: "checklist",
+      });
+
       return newChecklistItem;
     }),
   updateItem: protectedProcedure
@@ -377,6 +387,16 @@ export const checklistRouter = createTRPCRouter({
           fromTitle: previousTitle,
           toTitle: updatedItem.title,
           createdBy: userId,
+        });
+
+        // Only members newly mentioned in the new title are notified
+        void sendMentionEmails({
+          db: ctx.db,
+          cardPublicId: item.checklist.card.publicId,
+          previousHtml: checklistTextToHtml(previousTitle),
+          nextHtml: checklistTextToHtml(updatedItem.title),
+          commenterUserId: userId,
+          source: "checklist",
         });
       }
 

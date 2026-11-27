@@ -495,6 +495,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     activeChecklistForm={activeChecklistForm}
                     setActiveChecklistForm={setActiveChecklistForm}
                     viewOnly={!canEdit}
+                    workspaceMembers={editorWorkspaceMembers}
                   />
                   {!isTemplate && (
                     <>
@@ -543,6 +544,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     {!isTemplate && activitySortOrder === "newest" && (
                       <div className="mb-2">
                         <NewCommentForm
+                          key={cardId}
                           cardPublicId={cardId}
                           workspaceMembers={editorWorkspaceMembers}
                           onCommentCreated={handleCommentCreated}
@@ -561,6 +563,7 @@ export default function CardPage({ isTemplate }: { isTemplate?: boolean }) {
                     {!isTemplate && activitySortOrder === "oldest" && (
                       <div className="mt-6">
                         <NewCommentForm
+                          key={cardId}
                           cardPublicId={cardId}
                           workspaceMembers={editorWorkspaceMembers}
                           onCommentCreated={handleCommentCreated}

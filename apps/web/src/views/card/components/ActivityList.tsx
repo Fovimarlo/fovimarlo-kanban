@@ -26,6 +26,7 @@ import type {
 } from "@kan/api/types";
 import type { CardPriority } from "@kan/shared/constants";
 import { authClient } from "@kan/auth/client";
+import { formatChecklistMentions } from "@kan/shared/utils";
 
 import type { ActivitySortOrder } from "~/hooks/useActivitySortOrder";
 import Avatar from "~/components/Avatar";
@@ -48,8 +49,10 @@ type ActivityWithMergedLabels =
     } | null;
   };
 
-const truncate = (value: string | null, maxLength = 50) => {
-  if (!value) return value;
+const truncate = (raw: string | null, maxLength = 50) => {
+  if (!raw) return raw;
+  // Checklist titles store mentions as tokens; show them as "@Name"
+  const value = formatChecklistMentions(raw);
   return value.length > maxLength ? `${value.slice(0, maxLength - 1)}…` : value;
 };
 

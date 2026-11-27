@@ -1,8 +1,16 @@
 import { z } from "zod";
 
-import { domainPaymentStatuses } from "@kan/db/schema";
+import type { DomainPaymentStatus } from "@kan/shared/constants";
 
-export const domainPaymentStatusSchema = z.enum(domainPaymentStatuses);
+// Listed here (type-checked against the shared constant) rather than imported,
+// so router tests that mock "@kan/shared/constants" keep working.
+const DOMAIN_PAYMENT_STATUSES = [
+  "paid",
+  "requested",
+  "cancelling",
+] as const satisfies readonly DomainPaymentStatus[];
+
+export const domainPaymentStatusSchema = z.enum(DOMAIN_PAYMENT_STATUSES);
 
 // ─── domainAccount.list ──────────────────────────────────────
 export const domainAccountListItemSchema = z.object({

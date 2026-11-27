@@ -1,22 +1,19 @@
 import { t } from "@lingui/core/macro";
-import { useEffect, useRef } from "react";
-import ContentEditable from "react-contenteditable";
-import { useForm } from "react-hook-form";
+import { useRef, useState } from "react";
 
 import { generateUID } from "@kan/shared/utils";
 
+import type { WorkspaceMember } from "~/components/Editor";
+import PlainTextEditor from "~/components/PlainTextEditor";
 import { usePopup } from "~/providers/popup";
 import { api } from "~/utils/api";
-
-interface FormValues {
-  title: string;
-}
 
 interface NewChecklistItemFormProps {
   checklistPublicId: string;
   cardPublicId: string;
   onCancel: () => void;
   readOnly?: boolean;
+  workspaceMembers?: WorkspaceMember[];
 }
 
 const NewChecklistItemForm = ({
@@ -24,32 +21,14 @@ const NewChecklistItemForm = ({
   cardPublicId,
   onCancel,
   readOnly = false,
+  workspaceMembers = [],
 }: NewChecklistItemFormProps) => {
   const utils = api.useUtils();
   const { showPopup } = usePopup();
 
-  const { setValue, watch, reset, getValues } = useForm<FormValues>({
-    defaultValues: {
-      title: "",
-    },
-  });
-
-  const title = watch("title");
-
-  const editableRef = useRef<HTMLElement | null>(null);
+  // Plain text, with member mentions stored as `@[Name](publicId)` tokens
+  const [title, setTitle] = useState("");
   const keepOpenRef = useRef(false);
-
-  const refocusEditable = () => {
-    const el = editableRef.current;
-    if (!el) return;
-    if (readOnly) return;
-    el.focus();
-
-    // hack to ensure the input is focused after creating new checklist item
-    setTimeout(() => {
-      el.focus();
-    }, 100);
-  };
 
   const addChecklistItemMutation = api.checklist.createItem.useMutation({
     onMutate: async (vars) => {
@@ -74,9 +53,8 @@ const NewChecklistItemForm = ({
       });
 
       if (keepOpenRef.current) {
-        reset({ title: "" });
-        if (editableRef.current) editableRef.current.innerHTML = "";
-        refocusEditable();
+        // Clearing the content keeps focus in the editor for the next item
+        setTitle("");
       } else {
         onCancel();
       }
@@ -112,20 +90,10 @@ const NewChecklistItemForm = ({
     },
   });
 
-  const sanitizeHtmlToPlainText = (html: string): string => {
-    return html
-      .replace(/<br\s*\/?>(\n)?/gi, "\n")
-      .replace(/<div><br\s*\/?><\/div>/gi, "")
-      .replace(/<[^>]*>/g, "")
-      .replace(/&nbsp;/g, " ")
-      .trim();
-  };
-
-  const submitIfNotEmpty = (keepOpen: boolean) => {
+  const submitIfNotEmpty = (text: string, keepOpen: boolean) => {
     if (readOnly) return;
     keepOpenRef.current = keepOpen;
-    const currentHtml = getValues("title") ?? "";
-    const plain = sanitizeHtmlToPlainText(currentHtml);
+    const plain = text.trim();
     if (!plain) {
       onCancel();
       return;
@@ -136,13 +104,9 @@ const NewChecklistItemForm = ({
     });
   };
 
-  useEffect(() => {
-    refocusEditable();
-  }, []);
-
   return (
     <form onSubmit={(e) => e.preventDefault()}>
-      <div className="group relative flex h-9 items-center gap-3 rounded-md pl-4 hover:bg-light-100 dark:hover:bg-dark-100">
+      <div className="group relative flex min-h-[36px] items-center gap-3 rounded-md py-2 pl-4 hover:bg-light-100 dark:hover:bg-dark-100">
         <label className="relative inline-flex h-[16px] w-[16px] flex-shrink-0 cursor-default items-center justify-center">
           <input
             type="checkbox"
@@ -150,31 +114,21 @@ const NewChecklistItemForm = ({
             className="peer h-[16px] w-[16px] appearance-none rounded-md border border-light-500 bg-transparent outline-none ring-0 hover:border-light-500 hover:bg-transparent focus:outline-none focus:ring-0 focus-visible:outline-none dark:border-dark-500 dark:hover:border-dark-500"
           />
         </label>
-        <div className="flex-1 pr-7">
-          <ContentEditable
-            id={`checklist-item-input-${checklistPublicId}`}
-            tabIndex={readOnly ? -1 : 0}
-            placeholder={t`Add an item...`}
-            html={title}
-            disabled={readOnly}
-            onChange={(e) => setValue("title", e.target.value)}
-            className="m-0 min-h-[20px] w-full p-0 text-sm leading-5 text-light-900 outline-none focus-visible:outline-none dark:text-dark-950"
-            onBlur={() => submitIfNotEmpty(false)}
-            onKeyDown={async (e) => {
-              if (readOnly) return;
-              if (e.key === "Enter") {
-                e.preventDefault();
-                submitIfNotEmpty(true);
-              }
-              if (e.key === "Escape") {
-                e.preventDefault();
-                onCancel();
-              }
-            }}
-            // Must be a stable ref: react-contenteditable re-renders when
-            // `innerRef` changes identity, and that re-render resets the caret,
-            // which cancels dead-key / IME composition on every keystroke.
-            innerRef={editableRef}
+        <div
+          id={`checklist-item-input-${checklistPublicId}`}
+          className="flex-1 pr-7"
+        >
+          <PlainTextEditor
+            content={title}
+            onChange={setTitle}
+            onEnter={(text) => submitIfNotEmpty(text, true)}
+            onBlur={(text) => submitIfNotEmpty(text, false)}
+            onEscape={onCancel}
+            readOnly={readOnly}
+            autoFocus={!readOnly}
+            placeholder={t`Add an item... (type '@' to mention)`}
+            mentionMembers={workspaceMembers}
+            className="m-0 min-h-[20px] w-full p-0 text-sm leading-5 text-light-900 dark:text-dark-950"
           />
         </div>
       </div>

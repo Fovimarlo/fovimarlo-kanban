@@ -217,11 +217,30 @@ const RenderSuggestions = () => {
   };
 };
 
-interface MentionItem {
+export interface MentionItem {
   id: string;
   label: string;
   image: string | null;
 }
+
+/** Workspace members matching an @-mention query, for the suggestion list. */
+export const getMentionItems = (
+  workspaceMembers: WorkspaceMember[],
+  query: string,
+): MentionItem[] => {
+  const all = workspaceMembers
+    .filter((member) => member.email)
+    .map((member) => ({
+      id: member.publicId,
+      label: member.user?.name?.trim() || member.email || "",
+      image: member.user?.image ?? null,
+    }))
+    .filter((item) => item.label.length > 0);
+
+  const q = query.toLowerCase().trim();
+  if (q === "") return all;
+  return all.filter((item) => item.label.toLowerCase().includes(q));
+};
 
 const MentionList = forwardRef<
   { onKeyDown: (props: SuggestionKeyDownProps) => boolean },
@@ -294,7 +313,7 @@ const MentionList = forwardRef<
 
 MentionList.displayName = "MentionList";
 
-const renderMentionSuggestions = () => {
+export const renderMentionSuggestions = () => {
   let reactRenderer: ReactRenderer;
   let popup: TippyInstance[];
 
@@ -548,32 +567,8 @@ export default function Editor({
           },
           suggestion: {
             char: "@",
-            items: ({ query }: { query: string }) => {
-              const withEmail = workspaceMembers.filter(
-                (member) => member.email,
-              );
-
-              const mapped = withEmail.map((member: WorkspaceMember) => ({
-                id: member.publicId,
-                label: member?.user?.name?.trim() || member.email || "",
-                image: member?.user?.image ?? null,
-              }));
-
-              const all: MentionItem[] = mapped.filter(
-                (item) => item.label && item.label.length > 0,
-              );
-
-              const q = query.toLowerCase().trim();
-
-              if (q === "") {
-                return all;
-              }
-
-              const filtered = all.filter((u) =>
-                u.label.toLowerCase().includes(q),
-              );
-              return filtered;
-            },
+            items: ({ query }: { query: string }) =>
+              getMentionItems(workspaceMembers, query),
             command: ({ editor, range, props }) => {
               const id = props.id ?? "";
               const label = props.label ?? "";

@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { plural, t } from "@lingui/core/macro";
-import { addDays, format, isToday, startOfWeek } from "date-fns";
+import {
+  addDays,
+  addMonths,
+  format,
+  isSameMonth,
+  isToday,
+  startOfWeek,
+} from "date-fns";
 import { useMemo, useState } from "react";
 import {
   HiChevronLeft,
@@ -24,10 +31,17 @@ import { useWorkspace } from "~/providers/workspace";
 import { api } from "~/utils/api";
 import { formatMemberDisplayName, getAvatarUrl } from "~/utils/helpers";
 import { WorkLogEntryForm } from "./components/WorkLogEntryForm";
-import { formatDuration, fromDateKey, toDateKey } from "./utils";
+import { WorkLogMonthCalendar } from "./components/WorkLogMonthCalendar";
+import {
+  formatDuration,
+  fromDateKey,
+  getMonthGrid,
+  toBulletItems,
+  toDateKey,
+} from "./utils";
 
 type WorkLogEntry = RouterOutputs["workLog"]["list"][number];
-type RangeMode = "day" | "week";
+type RangeMode = "day" | "week" | "month";
 
 interface MemberGroup {
   memberPublicId: string;
@@ -51,7 +65,7 @@ export default function WorkLogView() {
   const utils = api.useUtils();
 
   const [selectedDate, setSelectedDate] = useState(() => toDateKey(new Date()));
-  const [mode, setMode] = useState<RangeMode>("day");
+  const [mode, setMode] = useState<RangeMode>("month");
   const [memberFilter, setMemberFilter] = useState("");
   const [editingPublicId, setEditingPublicId] = useState<string | null>(null);
   const [confirmDeletePublicId, setConfirmDeletePublicId] = useState<
@@ -61,13 +75,19 @@ export default function WorkLogView() {
   const enabled = !!workspace.publicId && workspace.publicId.length >= 12;
   const date = fromDateKey(selectedDate);
 
+  const monthGrid = useMemo(
+    () => getMonthGrid(fromDateKey(selectedDate), workspace.weekStartDay),
+    [selectedDate, workspace.weekStartDay],
+  );
+
   const range = useMemo(() => {
     if (mode === "day") return { from: selectedDate, to: selectedDate };
+    if (mode === "month") return { from: monthGrid.from, to: monthGrid.to };
     const start = startOfWeek(fromDateKey(selectedDate), {
       weekStartsOn: workspace.weekStartDay,
     });
     return { from: toDateKey(start), to: toDateKey(addDays(start, 6)) };
-  }, [mode, selectedDate, workspace.weekStartDay]);
+  }, [mode, selectedDate, workspace.weekStartDay, monthGrid]);
 
   const listInput = {
     workspacePublicId: workspace.publicId,
@@ -162,13 +182,40 @@ export default function WorkLogView() {
 
   const shiftDate = (direction: 1 | -1) =>
     setSelectedDate(
-      toDateKey(addDays(date, direction * (mode === "week" ? 7 : 1))),
+      toDateKey(
+        mode === "month"
+          ? addMonths(date, direction)
+          : addDays(date, direction * (mode === "week" ? 7 : 1)),
+      ),
     );
 
   const rangeLabel =
     mode === "day"
       ? format(date, "EEEE, d MMMM yyyy", { locale: dateLocale })
-      : `${format(fromDateKey(range.from), "d MMM", { locale: dateLocale })} – ${format(fromDateKey(range.to), "d MMM yyyy", { locale: dateLocale })}`;
+      : mode === "month"
+        ? format(date, "MMMM yyyy", { locale: dateLocale })
+        : `${format(fromDateKey(range.from), "d MMM", { locale: dateLocale })} – ${format(fromDateKey(range.to), "d MMM yyyy", { locale: dateLocale })}`;
+
+  const isCurrentPeriod =
+    mode === "month" ? isSameMonth(date, new Date()) : isToday(date);
+
+  const openDay = (dateKey: string) => {
+    setSelectedDate(dateKey);
+    setMode("day");
+  };
+
+  const previousLabel =
+    mode === "day"
+      ? t`Previous day`
+      : mode === "week"
+        ? t`Previous week`
+        : t`Previous month`;
+  const nextLabel =
+    mode === "day"
+      ? t`Next day`
+      : mode === "week"
+        ? t`Next week`
+        : t`Next month`;
 
   const handleCreate = (values: WorkLogFormValues) =>
     createWorkLog.mutateAsync({
@@ -176,6 +223,27 @@ export default function WorkLogView() {
       date: selectedDate,
       ...values,
     });
+
+  const renderContent = (content: string) => {
+    const items = toBulletItems(content);
+    // A single line without a list marker stays a plain paragraph
+    if (items.length <= 1 && !/^\s*[-*•]/.test(content)) {
+      return (
+        <p className="min-w-0 flex-1 whitespace-pre-wrap break-words text-sm text-light-1000 dark:text-dark-1000">
+          {content}
+        </p>
+      );
+    }
+    return (
+      <ul className="min-w-0 flex-1 list-disc space-y-0.5 pl-4 text-sm text-light-1000 marker:text-light-800 dark:text-dark-1000 dark:marker:text-dark-800">
+        {items.map((item, i) => (
+          <li key={i} className="break-words">
+            {item}
+          </li>
+        ))}
+      </ul>
+    );
+  };
 
   const renderEntry = (entry: WorkLogEntry) => {
     if (editingPublicId === entry.publicId) {
@@ -208,9 +276,7 @@ export default function WorkLogView() {
         key={entry.publicId}
         className="group flex items-start gap-3 bg-light-50 px-4 py-3 dark:bg-dark-50"
       >
-        <p className="min-w-0 flex-1 whitespace-pre-wrap break-words text-sm text-light-1000 dark:text-dark-1000">
-          {entry.content}
-        </p>
+        {renderContent(entry.content)}
         <div className="flex flex-shrink-0 items-center gap-2">
           {entry.board && (
             <Link
@@ -311,7 +377,7 @@ export default function WorkLogView() {
           </h1>
           <div className="flex items-center gap-2">
             <div className="flex overflow-hidden rounded-md ring-1 ring-inset ring-light-600 dark:ring-dark-700">
-              {(["day", "week"] as const).map((value) => (
+              {(["day", "week", "month"] as const).map((value) => (
                 <button
                   key={value}
                   type="button"
@@ -323,7 +389,11 @@ export default function WorkLogView() {
                       "bg-light-200 text-light-1000 dark:bg-dark-200 dark:text-dark-1000",
                   )}
                 >
-                  {value === "day" ? t`Day` : t`Week`}
+                  {value === "day"
+                    ? t`Day`
+                    : value === "week"
+                      ? t`Week`
+                      : t`Month`}
                 </button>
               ))}
             </div>
@@ -353,7 +423,7 @@ export default function WorkLogView() {
             type="button"
             onClick={() => shiftDate(-1)}
             className="rounded-md p-1.5 text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
-            aria-label={mode === "day" ? t`Previous day` : t`Previous week`}
+            aria-label={previousLabel}
           >
             <HiChevronLeft className="h-5 w-5" />
           </button>
@@ -364,7 +434,7 @@ export default function WorkLogView() {
             type="button"
             onClick={() => shiftDate(1)}
             className="rounded-md p-1.5 text-light-900 hover:bg-light-200 dark:text-dark-900 dark:hover:bg-dark-200"
-            aria-label={mode === "day" ? t`Next day` : t`Next week`}
+            aria-label={nextLabel}
           >
             <HiChevronRight className="h-5 w-5" />
           </button>
@@ -375,7 +445,7 @@ export default function WorkLogView() {
             aria-label={t`Pick a date`}
             className={selectClassName}
           />
-          {!isToday(date) && (
+          {!isCurrentPeriod && (
             <Button
               variant="secondary"
               size="sm"
@@ -392,22 +462,43 @@ export default function WorkLogView() {
           )}
         </div>
 
-        <section className="mb-10 rounded-lg border border-light-300 bg-light-50 p-4 dark:border-dark-300 dark:bg-dark-50">
-          <h2 className="mb-3 text-sm font-semibold text-light-1000 dark:text-dark-1000">
-            {t`Add to my log for ${format(date, "d MMMM", { locale: dateLocale })}`}
-          </h2>
-          <WorkLogEntryForm
-            boards={boards ?? []}
-            isSubmitting={createWorkLog.isPending}
-            submitLabel={t`Add entry`}
-            onSubmit={handleCreate}
-          />
-          <p className="mt-2 text-xs text-light-800 dark:text-dark-800">
-            {t`Tip: press Cmd/Ctrl + Enter to save.`}
-          </p>
-        </section>
+        {mode !== "month" && (
+          <section className="mb-10 rounded-lg border border-light-300 bg-light-50 p-4 dark:border-dark-300 dark:bg-dark-50">
+            <h2 className="mb-3 text-sm font-semibold text-light-1000 dark:text-dark-1000">
+              {t`Add to my log for ${format(date, "d MMMM", { locale: dateLocale })}`}
+            </h2>
+            <WorkLogEntryForm
+              boards={boards ?? []}
+              isSubmitting={createWorkLog.isPending}
+              submitLabel={t`Add entry`}
+              onSubmit={handleCreate}
+            />
+            <p className="mt-2 text-xs text-light-800 dark:text-dark-800">
+              {t`Tip: Enter adds a new item, Cmd/Ctrl + Enter saves.`}
+            </p>
+          </section>
+        )}
 
-        {isLoading ? (
+        {mode === "month" ? (
+          <WorkLogMonthCalendar
+            days={monthGrid.days}
+            month={date}
+            selectedDate={selectedDate}
+            entries={(entries ?? []).map((entry) => ({
+              publicId: entry.publicId,
+              date: entry.date,
+              content: entry.content,
+              durationMinutes: entry.durationMinutes,
+              authorName: formatMemberDisplayName(
+                entry.member.user?.name ?? null,
+                entry.member.user?.email ?? entry.member.email,
+              ),
+            }))}
+            showAuthors={isAdmin && !memberFilter}
+            dateLocale={dateLocale}
+            onSelectDay={openDay}
+          />
+        ) : isLoading ? (
           <div className="flex flex-col gap-2">
             {Array.from({ length: 4 }).map((_, i) => (
               <div
@@ -455,7 +546,7 @@ export default function WorkLogView() {
           </div>
         )}
 
-        {!isLoading && membersWithoutEntries.length > 0 && (
+        {mode !== "month" && !isLoading && membersWithoutEntries.length > 0 && (
           <section className="mt-10">
             <h2 className="mb-2 text-xs font-medium uppercase tracking-wide text-light-900 dark:text-dark-900">
               {t`No entries yet`}

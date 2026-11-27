@@ -58,3 +58,66 @@ export function fromDateKey(key: string): Date {
   const [y, m, d] = key.split("-").map(Number);
   return new Date(y ?? 1970, (m ?? 1) - 1, d ?? 1);
 }
+
+export const BULLET = "• ";
+const BULLET_MARKER = /^\s*(?:[-*•‣▪]|\d+[.)])\s+/;
+
+/**
+ * Splits a work log entry into bullet items: one per non-empty line, with any
+ * leading list marker ("-", "*", "•", "1.") removed.
+ */
+export function toBulletItems(content: string): string[] {
+  return content
+    .split("\n")
+    .map((line) => line.replace(BULLET_MARKER, "").trim())
+    .filter((line) => line.length > 0);
+}
+
+/**
+ * Text edit for pressing Enter in a bullet textarea: continues the list with a
+ * new bullet, or ends it when the current bullet is empty.
+ * Returns null when the default Enter behaviour should be used.
+ */
+export function continueBulletList(
+  value: string,
+  cursor: number,
+): { value: string; cursor: number } | null {
+  const lineStart = value.lastIndexOf("\n", cursor - 1) + 1;
+  const line = value.slice(lineStart, cursor);
+  if (!line.startsWith(BULLET)) return null;
+
+  if (line.trim() === BULLET.trim()) {
+    // Empty bullet: remove it instead of adding another one
+    const next = value.slice(0, lineStart) + value.slice(cursor);
+    return { value: next, cursor: lineStart };
+  }
+
+  const insert = `\n${BULLET}`;
+  return {
+    value: value.slice(0, cursor) + insert + value.slice(cursor),
+    cursor: cursor + insert.length,
+  };
+}
+
+/** Days shown in a month calendar: whole weeks covering the month. */
+export function getMonthGrid(
+  monthDate: Date,
+  weekStartsOn: number,
+): { from: string; to: string; days: Date[] } {
+  const first = new Date(monthDate.getFullYear(), monthDate.getMonth(), 1);
+  const last = new Date(monthDate.getFullYear(), monthDate.getMonth() + 1, 0);
+  const lead = (first.getDay() - weekStartsOn + 7) % 7;
+  const trail = (weekStartsOn + 6 - last.getDay() + 7) % 7;
+  const start = new Date(first.getFullYear(), first.getMonth(), 1 - lead);
+  const total = lead + last.getDate() + trail;
+  const days = Array.from(
+    { length: total },
+    (_, i) =>
+      new Date(start.getFullYear(), start.getMonth(), start.getDate() + i),
+  );
+  return {
+    from: toDateKey(days[0] ?? first),
+    to: toDateKey(days[days.length - 1] ?? last),
+    days,
+  };
+}

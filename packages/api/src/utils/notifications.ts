@@ -23,6 +23,7 @@ export async function sendMentionEmails({
   nextHtml,
   commenterUserId,
   commentId,
+  source = "comment",
 }: {
   db: dbClient;
   cardPublicId: string;
@@ -30,6 +31,8 @@ export async function sendMentionEmails({
   nextHtml: string;
   commenterUserId: string;
   commentId?: number;
+  /** Where the mention was made; used in the email wording */
+  source?: "comment" | "checklist";
 }) {
   try {
     const mentionPublicIds = getNewMentionPublicIds(previousHtml, nextHtml);
@@ -102,13 +105,14 @@ export async function sendMentionEmails({
         try {
           await sendEmail(
             email,
-            `${commenterName} mentioned you in a comment on ${cardTitle}`,
+            `${commenterName} mentioned you in a ${source} on ${cardTitle}`,
             "MENTION",
             {
               commenterName,
               boardName,
               cardTitle,
               cardUrl,
+              source,
             },
           );
           log.info({ email, cardPublicId }, "Mention email sent");

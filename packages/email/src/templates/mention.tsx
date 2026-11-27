@@ -16,16 +16,18 @@ export const MentionTemplate = ({
   boardName,
   cardTitle,
   cardUrl,
+  source = "comment",
 }: {
   commenterName: string;
   boardName: string;
   cardTitle: string;
   cardUrl: string;
+  source?: "comment" | "checklist";
 }) => (
   <Html>
     <Head />
     <Preview>
-      {commenterName} mentioned you in a comment on {cardTitle}
+      {commenterName} mentioned you in a {source} on {cardTitle}
     </Preview>
     <Body style={{ backgroundColor: "white" }}>
       <Container
@@ -51,7 +53,7 @@ export const MentionTemplate = ({
         <Heading
           style={{ fontSize: "24px", fontWeight: "bold", color: "#232323" }}
         >
-          You were mentioned in a comment
+          You were mentioned in a {source}
         </Heading>
         <Text
           style={{
@@ -60,7 +62,7 @@ export const MentionTemplate = ({
             color: "#232323",
           }}
         >
-          <strong>{commenterName}</strong> mentioned you in a comment on the
+          <strong>{commenterName}</strong> mentioned you in a {source} on the
           card <strong>{cardTitle}</strong> in the board{" "}
           <strong>{boardName}</strong>.
         </Text>

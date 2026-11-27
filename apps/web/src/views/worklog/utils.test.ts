@@ -1,6 +1,15 @@
 import { describe, expect, it } from "vitest";
 
-import { formatDuration, fromDateKey, parseDuration, toDateKey } from "./utils";
+import {
+  BULLET,
+  continueBulletList,
+  formatDuration,
+  fromDateKey,
+  getMonthGrid,
+  parseDuration,
+  toBulletItems,
+  toDateKey,
+} from "./utils";
 
 describe("parseDuration", () => {
   it("returns null for empty input", () => {
@@ -46,5 +55,62 @@ describe("date keys", () => {
     const date = new Date(2026, 10, 16);
     expect(toDateKey(date)).toBe("2026-11-16");
     expect(toDateKey(fromDateKey("2026-01-05"))).toBe("2026-01-05");
+  });
+});
+
+describe("toBulletItems", () => {
+  it("splits lines and strips list markers", () => {
+    expect(
+      toBulletItems(
+        "• Toplantı\n- Logo revizyonu\n\n* Mail\n2. Fatura\nDüz satır",
+      ),
+    ).toEqual(["Toplantı", "Logo revizyonu", "Mail", "Fatura", "Düz satır"]);
+  });
+
+  it("keeps a single line as one item", () => {
+    expect(toBulletItems("Worked on the launch")).toEqual([
+      "Worked on the launch",
+    ]);
+    expect(toBulletItems("  \n ")).toEqual([]);
+  });
+});
+
+describe("continueBulletList", () => {
+  it("adds a bullet after a filled bullet line", () => {
+    const value = `${BULLET}Toplantı`;
+    expect(continueBulletList(value, value.length)).toEqual({
+      value: `${BULLET}Toplantı\n${BULLET}`,
+      cursor: value.length + 1 + BULLET.length,
+    });
+  });
+
+  it("removes an empty bullet instead of adding another", () => {
+    const value = `${BULLET}A\n${BULLET}`;
+    expect(continueBulletList(value, value.length)).toEqual({
+      value: `${BULLET}A\n`,
+      cursor: `${BULLET}A\n`.length,
+    });
+  });
+
+  it("ignores lines that are not bullets", () => {
+    expect(continueBulletList("plain", 5)).toBeNull();
+  });
+});
+
+describe("getMonthGrid", () => {
+  it("covers whole weeks starting on Monday", () => {
+    // November 2026 starts on a Sunday and ends on a Monday
+    const grid = getMonthGrid(new Date(2026, 10, 15), 1);
+    expect(grid.from).toBe("2026-10-26");
+    expect(grid.to).toBe("2026-12-06");
+    expect(grid.days).toHaveLength(42);
+  });
+
+  it("covers whole weeks starting on Sunday", () => {
+    const grid = getMonthGrid(new Date(2026, 1, 10), 0);
+    // February 2026: Sunday 1st to Saturday 28th
+    expect(grid.from).toBe("2026-02-01");
+    expect(grid.to).toBe("2026-02-28");
+    expect(grid.days).toHaveLength(28);
   });
 });

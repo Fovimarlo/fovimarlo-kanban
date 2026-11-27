@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { colours } from "@kan/shared/constants";
 
-import { resolveLabelColour } from "./labelColours";
+import { resolveLabelColour, withAlpha } from "./labelColours";
 
 describe("resolveLabelColour", () => {
   it("returns the matching palette colour", () => {
@@ -19,5 +19,16 @@ describe("resolveLabelColour", () => {
   it("uses the default colour when no colour is stored", () => {
     expect(resolveLabelColour(null)).toEqual(colours[0]);
     expect(resolveLabelColour(undefined)).toEqual(colours[0]);
+  });
+});
+
+describe("withAlpha", () => {
+  it("converts 6 and 3 digit hex colours", () => {
+    expect(withAlpha("#3730a3", 0.5)).toBe("rgba(55, 48, 163, 0.5)");
+    expect(withAlpha("#fff", 0.2)).toBe("rgba(255, 255, 255, 0.2)");
+  });
+
+  it("returns non-hex input unchanged", () => {
+    expect(withAlpha("red", 0.5)).toBe("red");
   });
 });
