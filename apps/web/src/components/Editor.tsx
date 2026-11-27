@@ -723,7 +723,7 @@ export default function Editor({
         editor={editor}
         className={
           isDocument
-            ? "prose max-w-none dark:prose-invert [&_.tiptap]:min-h-[50vh] [&_p.is-empty::before]:text-light-900 [&_p.is-empty::before]:dark:text-dark-800 [&_p]:text-[15px] [&_p]:text-light-1000 [&_p]:dark:text-dark-1000 [&_table]:my-3 [&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_td]:border [&_td]:border-light-400 [&_td]:!p-2.5 [&_td]:dark:border-dark-500 [&_th]:border [&_th]:border-light-400 [&_th]:bg-light-200 [&_th]:!p-2.5 [&_th]:text-left [&_th]:dark:border-dark-500 [&_th]:dark:bg-dark-200"
+            ? "prose dark:prose-invert max-w-none [&_.tiptap]:min-h-[50vh] [&_p.is-empty::before]:text-light-900 [&_p.is-empty::before]:dark:text-dark-800 [&_p]:text-[15px] [&_p]:text-light-1000 [&_p]:dark:text-dark-1000 [&_table]:my-3 [&_table]:w-full [&_table]:table-fixed [&_table]:border-collapse [&_td]:border [&_td]:border-light-400 [&_td]:!p-2.5 [&_td]:dark:border-dark-500 [&_th]:border [&_th]:border-light-400 [&_th]:bg-light-200 [&_th]:!p-2.5 [&_th]:text-left [&_th]:dark:border-dark-500 [&_th]:dark:bg-dark-200"
             : "prose dark:prose-invert prose-sm max-w-none overflow-y-auto [&_blockquote]:!text-xs [&_h1]:!text-lg [&_h2]:!text-base [&_h3]:!text-sm [&_ol]:!text-xs [&_p.is-empty::before]:text-light-900 [&_p.is-empty::before]:dark:text-dark-800 [&_p]:!text-sm [&_p]:text-light-950 [&_p]:dark:text-dark-950 [&_ul]:!text-xs"
         }
       />
@@ -765,7 +765,9 @@ function TableBubbleMenu({ editor }: { editor: TiptapEditor }) {
   const getTableRect = () => {
     const { node } = editor.view.domAtPos(editor.state.selection.from);
     const element = node instanceof Element ? node : node.parentElement;
-    return (element?.closest("table") ?? editor.view.dom).getBoundingClientRect();
+    return (
+      element?.closest("table") ?? editor.view.dom
+    ).getBoundingClientRect();
   };
 
   return (

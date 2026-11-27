@@ -11,6 +11,7 @@ import {
   HiOutlineCalendarDays,
   HiOutlineClipboardDocumentCheck,
   HiOutlineDocumentText,
+  HiOutlineGlobeAlt,
 } from "react-icons/hi2";
 import {
   TbLayoutSidebarLeftCollapse,
@@ -95,6 +96,8 @@ export default function SideNavigation({
 
   const isDarkMode = resolvedTheme === "dark";
 
+  const isAdmin = workspace.role === "admin";
+
   const navigation: {
     name: string;
     href: string;
@@ -153,6 +156,23 @@ export default function SideNavigation({
           description: t`Go to pages`,
         },
       },
+      // Domain accounts are only visible to workspace admins (enforced by the API too)
+      ...(isAdmin
+        ? [
+            {
+              name: t`Domains`,
+              href: "/domains",
+              staticIcon: <HiOutlineGlobeAlt className="h-[18px] w-[18px]" />,
+              keyboardShortcut: {
+                type: "SEQUENCE" as const,
+                strokes: [{ key: "G" }, { key: "D" }],
+                action: () => router.push("/domains"),
+                group: "NAVIGATION" as const,
+                description: t`Go to domains`,
+              },
+            },
+          ]
+        : []),
       {
         name: t`Templates`,
         href: "/templates",
@@ -191,7 +211,7 @@ export default function SideNavigation({
       },
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [isDarkMode, i18n.locale],
+    [isDarkMode, i18n.locale, isAdmin],
   );
 
   const toggleCollapse = () => {

@@ -17,3 +17,4 @@ export * from "./permissions";
 export * from "./notifications";
 export * from "./webhooks";
 export * from "./workLogs";
+export * from "./domainAccounts";

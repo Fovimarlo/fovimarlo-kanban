@@ -23,8 +23,39 @@
     ],
     "translation": ", or see our"
   },
+  "A7kMZX": {
+    "translation": "{0, plural, one {# account} other {# accounts}}",
+    "message": "{0, plural, one {# account} other {# accounts}}",
+    "placeholders": {
+      "0": [
+        "accounts.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        298
+      ]
+    ]
+  },
+  "PKdapJ": {
+    "translation": "{0, plural, one {# day ago} other {# days ago}}",
+    "message": "{0, plural, one {# day ago} other {# days ago}}",
+    "placeholders": {
+      "0": [
+        "-days"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        230
+      ]
+    ]
+  },
   "7oibsn": {
-    "translation": "{0, plural, one {# entry} other {# entries}}",
     "message": "{0, plural, one {# entry} other {# entries}}",
     "placeholders": {
       "0": [
@@ -36,6 +67,23 @@
       [
         "src/views/worklog/index.tsx",
         444
+      ]
+    ],
+    "translation": "{0, plural, one {# entry} other {# entries}}"
+  },
+  "vphbzv": {
+    "translation": "{0, plural, one {# row detected} other {# rows detected}}",
+    "message": "{0, plural, one {# row detected} other {# rows detected}}",
+    "placeholders": {
+      "0": [
+        "items.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainImportForm.tsx",
+        38
       ]
     ]
   },
@@ -209,6 +257,41 @@
     ],
     "translation": "{boardCount, plural, one {Import board (1)} other {Import boards ({boardCount})}}"
   },
+  "o6i44D": {
+    "translation": "{created} added, {skipped} skipped as duplicates.",
+    "message": "{created} added, {skipped} skipped as duplicates.",
+    "placeholders": {
+      "created": [
+        "created"
+      ],
+      "skipped": [
+        "skipped"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        135
+      ]
+    ]
+  },
+  "DPwDyn": {
+    "translation": "{days, plural, one {in # day} other {in # days}}",
+    "message": "{days, plural, one {in # day} other {in # days}}",
+    "placeholders": {
+      "days": [
+        "days"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        229
+      ]
+    ]
+  },
   "yndBF+": {
     "message": "{projectCount, plural, one {Import project (1)} other {Import projects ({projectCount})}}",
     "placeholders": {
@@ -275,6 +358,22 @@
       ]
     ],
     "translation": "{succeeded} files have been uploaded successfully."
+  },
+  "Hl6MZO": {
+    "translation": "{upcomingCount, plural, one {# renewal in the next 30 days} other {# renewals in the next 30 days}}",
+    "message": "{upcomingCount, plural, one {# renewal in the next 30 days} other {# renewals in the next 30 days}}",
+    "placeholders": {
+      "upcomingCount": [
+        "upcomingCount"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        303
+      ]
+    ]
   },
   "h/eDNV": {
     "message": "+ {overflowCount} more",
@@ -427,7 +526,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        41
+        42
       ]
     ],
     "translation": "Account"
@@ -463,7 +562,11 @@
     "origin": [
       [
         "src/providers/keyboard-shortcuts.tsx",
-        56
+        55
+      ],
+      [
+        "src/views/domains/index.tsx",
+        418
       ]
     ],
     "translation": "Actions"
@@ -708,6 +811,22 @@
     ],
     "translation": "Add details..."
   },
+  "SbL5Je": {
+    "translation": "Add domain",
+    "message": "Add domain",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        328
+      ],
+      [
+        "src/views/domains/index.tsx",
+        341
+      ]
+    ]
+  },
   "Rd7v4h": {
     "message": "Add entry",
     "placeholders": {},
@@ -727,11 +846,11 @@
     "origin": [
       [
         "src/views/card/components/LabelSelector.tsx",
-        115
+        119
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
-        120
+        126
       ]
     ],
     "translation": "Add label"
@@ -795,7 +914,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        150
+        152
       ]
     ],
     "translation": "Add to favorites"
@@ -1009,7 +1128,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        258
+        254
       ]
     ],
     "translation": "Adjust the square crop to fit your avatar."
@@ -1114,6 +1233,18 @@
     ],
     "translation": "All member permission overrides have been reset to their role defaults."
   },
+  "jBtpMP": {
+    "translation": "All statuses",
+    "message": "All statuses",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        381
+      ]
+    ]
+  },
   "UQbwrz": {
     "message": "All systems operational",
     "placeholders": {},
@@ -1165,6 +1296,18 @@
       ]
     ],
     "translation": "Already have an account? <0><1>Sign in</1></0>"
+  },
+  "iPE24U": {
+    "translation": "Amounts must be whole numbers, e.g. 6000",
+    "message": "Amounts must be whole numbers, e.g. 6000",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        198
+      ]
+    ]
   },
   "j1+HPc": {
     "message": "An error occurred while connecting your GitHub account.",
@@ -1245,7 +1388,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        65
+        66
       ],
       [
         "src/views/pricing/components/FeatureComparisonTable.tsx",
@@ -1333,7 +1476,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        75
+        82
       ]
     ],
     "translation": "Applicants"
@@ -1345,7 +1488,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        46
+        53
       ]
     ],
     "translation": "Approval"
@@ -1357,7 +1500,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        130
+        132
       ]
     ],
     "translation": "Archive board"
@@ -1420,7 +1563,7 @@
       ],
       [
         "src/views/board/components/BoardDropdown.tsx",
-        123
+        125
       ]
     ],
     "translation": "Archived cards"
@@ -1600,7 +1743,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        119
+        122
       ],
       [
         "src/views/assigned/index.tsx",
@@ -1672,7 +1815,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        59
+        66
       ]
     ],
     "translation": "Awaiting Customer"
@@ -1808,11 +1951,11 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        58
+        59
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        68
+        75
       ],
       [
         "src/views/settings/BillingSettings.tsx",
@@ -1852,7 +1995,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        50
+        57
       ]
     ],
     "translation": "Blog Post"
@@ -1896,7 +2039,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        33
+        29
       ]
     ],
     "translation": "Board moved"
@@ -1956,7 +2099,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        179
+        181
       ]
     ],
     "translation": "Board options"
@@ -2068,7 +2211,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        107
+        110
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2096,7 +2239,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        66
+        79
       ]
     ],
     "translation": "Boards you archive will appear here."
@@ -2108,7 +2251,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        42
+        49
       ]
     ],
     "translation": "Brainstorming"
@@ -2184,7 +2327,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        64
+        71
       ]
     ],
     "translation": "Bug Report"
@@ -2220,7 +2363,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        149
+        148
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2236,7 +2379,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        134
+        133
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2252,7 +2395,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        144
+        143
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2268,7 +2411,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        139
+        138
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2284,7 +2427,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        159
+        158
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2300,7 +2443,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        136
+        135
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2316,7 +2459,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        146
+        145
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2332,7 +2475,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        151
+        150
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2348,7 +2491,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        141
+        140
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2364,7 +2507,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        161
+        160
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2380,7 +2523,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        130
+        129
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2396,7 +2539,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        135
+        134
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2412,7 +2555,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        145
+        144
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2428,7 +2571,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        150
+        149
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2444,7 +2587,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        140
+        139
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2460,7 +2603,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        155
+        154
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2476,7 +2619,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        160
+        159
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2492,7 +2635,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        129
+        128
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2508,7 +2651,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        154
+        153
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2524,7 +2667,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        131
+        130
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2540,7 +2683,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        156
+        155
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2556,7 +2699,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        133
+        132
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2572,7 +2715,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        143
+        142
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2588,7 +2731,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        148
+        147
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2604,7 +2747,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        138
+        137
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2620,7 +2763,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        153
+        152
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2636,7 +2779,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        158
+        157
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2652,7 +2795,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        128
+        127
       ],
       [
         "src/views/settings/components/RolePermissions.tsx",
@@ -2684,7 +2827,7 @@
       ],
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        99
+        95
       ],
       [
         "src/views/card/components/Comment.tsx",
@@ -2703,6 +2846,18 @@
         77
       ],
       [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        203
+      ],
+      [
+        "src/views/domains/components/DomainImportForm.tsx",
+        51
+      ],
+      [
+        "src/views/domains/index.tsx",
+        517
+      ],
+      [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
         55
       ],
@@ -2716,7 +2871,7 @@
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        289
+        285
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -2768,7 +2923,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
-        67
+        69
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -2796,7 +2951,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        92
+        88
       ]
     ],
     "translation": "Card member assignments will be cleared when moving to a different workspace."
@@ -2892,11 +3047,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        95
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        105
+        107
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -2916,7 +3071,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        68
+        70
       ]
     ],
     "translation": "Change the application font size."
@@ -2928,7 +3083,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        58
+        60
       ]
     ],
     "translation": "Change your language preferences."
@@ -3076,7 +3231,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        67
+        66
       ]
     ],
     "translation": "Clear any custom member permissions so that all members only inherit permissions from their role defaults."
@@ -3092,7 +3247,7 @@
       ],
       [
         "src/views/settings/PermissionsSettings.tsx",
-        80
+        79
       ]
     ],
     "translation": "Clear custom permissions"
@@ -3176,7 +3331,7 @@
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        180
+        179
       ],
       [
         "src/views/settings/components/NewApiKeyModal.tsx",
@@ -3324,7 +3479,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        94
+        101
       ]
     ],
     "translation": "Complete"
@@ -3388,7 +3543,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        56
+        55
       ]
     ],
     "translation": "Configure which actions are allowed for each workspace role. These permissions apply to all members with that role."
@@ -3532,7 +3687,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        40
+        47
       ]
     ],
     "translation": "Content Creation"
@@ -3665,6 +3820,18 @@
     ],
     "translation": "Copy members"
   },
+  "BDHFb0": {
+    "translation": "Copy the rows from the ClickUp table and paste them below. Expected column order: name, website, domain expiry, domain, hosting, mail, renewal date, price, cost, payment status, notes. Rows that already exist (same name and website) are skipped.",
+    "message": "Copy the rows from the ClickUp table and paste them below. Expected column order: name, website, domain expiry, domain, hosting, mail, renewal date, price, cost, payment status, notes. Rows that already exist (same name and website) are skipped.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainImportForm.tsx",
+        24
+      ]
+    ]
+  },
   "7mrkyO": {
     "message": "Copy ticket ID",
     "placeholders": {},
@@ -3688,6 +3855,18 @@
       ]
     ],
     "translation": "Core features"
+  },
+  "PEy2I0": {
+    "translation": "Cost (₺)",
+    "message": "Cost (₺)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        181
+      ]
+    ]
   },
   "YVvRw1": {
     "message": "Couldn't save.",
@@ -3820,7 +3999,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        80
+        92
       ],
       [
         "src/views/boards/index.tsx",
@@ -3852,7 +4031,7 @@
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
-        101
+        105
       ]
     ],
     "translation": "Create new label"
@@ -3964,7 +4143,7 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        36
+        43
       ]
     ],
     "translation": "Critical"
@@ -3976,7 +4155,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        255
+        251
       ]
     ],
     "translation": "Crop your avatar"
@@ -4048,7 +4227,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        64
+        63
       ]
     ],
     "translation": "Custom permissions"
@@ -4112,7 +4291,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        54
+        61
       ]
     ],
     "translation": "Customer Support"
@@ -4124,7 +4303,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        133
+        136
       ],
       [
         "src/views/worklog/index.tsx",
@@ -4243,6 +4422,10 @@
         83
       ],
       [
+        "src/views/domains/index.tsx",
+        510
+      ],
+      [
         "src/views/pages/components/DeletePageConfirmation.tsx",
         51
       ],
@@ -4260,6 +4443,22 @@
       ]
     ],
     "translation": "Delete"
+  },
+  "Y2tU6I": {
+    "translation": "Delete {0}",
+    "message": "Delete {0}",
+    "placeholders": {
+      "0": [
+        "account.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        538
+      ]
+    ]
   },
   "ShjfSO": {
     "message": "Delete {title}",
@@ -4284,11 +4483,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        75
+        77
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        85
+        87
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -4304,7 +4503,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        161
+        163
       ]
     ],
     "translation": "Delete board"
@@ -4428,7 +4627,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        161
+        163
       ]
     ],
     "translation": "Delete template"
@@ -4528,7 +4727,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        45
+        52
       ]
     ],
     "translation": "Design"
@@ -4540,7 +4739,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        76
+        72
       ]
     ],
     "translation": "Destination workspace"
@@ -4688,7 +4887,7 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        36
+        43
       ],
       [
         "src/views/home/components/Footer.tsx",
@@ -4700,6 +4899,78 @@
       ]
     ],
     "translation": "Documentation"
+  },
+  "EoKe5U": {
+    "translation": "Domain",
+    "message": "Domain",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        150
+      ],
+      [
+        "src/views/domains/index.tsx",
+        410
+      ]
+    ]
+  },
+  "Q6M5aN": {
+    "translation": "Domain expiry",
+    "message": "Domain expiry",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        148
+      ],
+      [
+        "src/views/domains/index.tsx",
+        409
+      ]
+    ]
+  },
+  "AZ4xlc": {
+    "translation": "Domains",
+    "message": "Domains",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        163
+      ],
+      [
+        "src/views/domains/index.tsx",
+        277
+      ],
+      [
+        "src/views/domains/index.tsx",
+        294
+      ]
+    ]
+  },
+  "hGSA9s": {
+    "translation": "Domains | {0}",
+    "message": "Domains | {0}",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        274
+      ],
+      [
+        "src/views/domains/index.tsx",
+        289
+      ]
+    ]
   },
   "vUr5JT": {
     "message": "Don't have an account? <0><1>Sign up</1></0>",
@@ -4728,7 +4999,7 @@
       ],
       [
         "src/views/board/components/CardContextMembersModal.tsx",
-        68
+        70
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
@@ -4744,15 +5015,15 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        35
+        40
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        48
+        55
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        61
+        68
       ]
     ],
     "translation": "Done"
@@ -4868,7 +5139,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
-        111
+        112
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -4933,6 +5204,22 @@
     ],
     "translation": "Edit"
   },
+  "N6j2JH": {
+    "translation": "Edit {0}",
+    "message": "Edit {0}",
+    "placeholders": {
+      "0": [
+        "account.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        528
+      ]
+    ]
+  },
   "tIdipJ": {
     "message": "Edit board URL",
     "placeholders": {},
@@ -4992,7 +5279,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        170
+        169
       ],
       [
         "src/views/members/index.tsx",
@@ -5044,7 +5331,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        44
+        51
       ]
     ],
     "translation": "Editing"
@@ -5152,7 +5439,7 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        36
+        43
       ]
     ],
     "translation": "Enhancement"
@@ -5480,11 +5767,11 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        74
+        73
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        204
+        200
       ]
     ],
     "translation": "Error uploading profile image"
@@ -5548,7 +5835,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        91
+        98
       ]
     ],
     "translation": "Execution"
@@ -5768,7 +6055,7 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        36
+        43
       ]
     ],
     "translation": "Feature"
@@ -5780,7 +6067,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        65
+        72
       ]
     ],
     "translation": "Feature Request"
@@ -5893,6 +6180,18 @@
     ],
     "translation": "Filter"
   },
+  "VLqHTs": {
+    "translation": "Filter by payment status",
+    "message": "Filter by payment status",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        378
+      ]
+    ]
+  },
   "NKRuA7": {
     "message": "Filter by person",
     "placeholders": {},
@@ -5924,7 +6223,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        65
+        67
       ]
     ],
     "translation": "Font size"
@@ -6048,7 +6347,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        82
+        89
       ]
     ],
     "translation": "Full-time"
@@ -6060,7 +6359,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        96
+        103
       ]
     ],
     "translation": "Fun"
@@ -6072,7 +6371,7 @@
     "origin": [
       [
         "src/providers/keyboard-shortcuts.tsx",
-        54
+        53
       ]
     ],
     "translation": "General"
@@ -6132,7 +6431,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        66
+        80
       ]
     ],
     "translation": "Get started by creating a new {0}"
@@ -6272,7 +6571,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        115
+        118
       ],
       [
         "src/pages/404.tsx",
@@ -6288,7 +6587,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        129
+        132
       ]
     ],
     "translation": "Go to cards assigned to me"
@@ -6300,10 +6599,22 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        141
+        144
       ]
     ],
     "translation": "Go to daily log"
+  },
+  "sgd2ul": {
+    "translation": "Go to domains",
+    "message": "Go to domains",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        171
+      ]
+    ]
   },
   "XEoGkQ": {
     "message": "Go to homepage",
@@ -6324,7 +6635,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        177
+        197
       ]
     ],
     "translation": "Go to members"
@@ -6336,7 +6647,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        153
+        156
       ]
     ],
     "translation": "Go to pages"
@@ -6348,7 +6659,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        189
+        209
       ]
     ],
     "translation": "Go to settings"
@@ -6360,7 +6671,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        165
+        185
       ]
     ],
     "translation": "Go to templates"
@@ -6500,7 +6811,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        80
+        87
       ]
     ],
     "translation": "Hired"
@@ -6528,6 +6839,22 @@
       ]
     ],
     "translation": "Host Kan on your own infrastructure. Ideal for organisations that need complete control over their data."
+  },
+  "fFtUGj": {
+    "translation": "Hosting",
+    "message": "Hosting",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        154
+      ],
+      [
+        "src/views/domains/index.tsx",
+        411
+      ]
+    ]
   },
   "WI4eGo": {
     "message": "How do I get a custom URL?",
@@ -6644,7 +6971,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        88
+        95
       ]
     ],
     "translation": "Ideas"
@@ -6681,6 +7008,10 @@
       [
         "src/views/boards/index.tsx",
         83
+      ],
+      [
+        "src/views/domains/components/DomainImportForm.tsx",
+        66
       ]
     ],
     "translation": "Import"
@@ -6697,6 +7028,10 @@
       [
         "src/views/boards/components/ImportBoardsForm.tsx",
         381
+      ],
+      [
+        "src/views/domains/index.tsx",
+        134
       ]
     ],
     "translation": "Import complete"
@@ -6717,6 +7052,22 @@
     ],
     "translation": "Import failed"
   },
+  "j7lw5u": {
+    "translation": "Import from ClickUp",
+    "message": "Import from ClickUp",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        319
+      ],
+      [
+        "src/views/domains/index.tsx",
+        336
+      ]
+    ]
+  },
   "rRM7r0": {
     "message": "Import your Trello boards and hit the ground running.",
     "placeholders": {},
@@ -6736,7 +7087,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        96
+        103
       ]
     ],
     "translation": "Important"
@@ -6808,11 +7159,11 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        35
+        39
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        58
+        65
       ]
     ],
     "translation": "In Progress"
@@ -6848,7 +7199,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        77
+        78
       ],
       [
         "src/views/home/components/Features.tsx",
@@ -6876,7 +7227,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        77
+        84
       ]
     ],
     "translation": "Interviewing"
@@ -7076,7 +7427,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        82
+        89
       ]
     ],
     "translation": "Junior"
@@ -7128,7 +7479,7 @@
     "origin": [
       [
         "src/providers/keyboard-shortcuts.tsx",
-        321
+        320
       ]
     ],
     "translation": "Keyboard Shortcuts"
@@ -7152,7 +7503,7 @@
       ],
       [
         "src/views/card/components/LabelSelector.tsx",
-        102
+        106
       ],
       [
         "src/views/card/index.tsx",
@@ -7192,7 +7543,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        55
+        57
       ]
     ],
     "translation": "Language"
@@ -7204,7 +7555,7 @@
     "origin": [
       [
         "src/components/FontSizeSelector.tsx",
-        9
+        10
       ]
     ],
     "translation": "Large"
@@ -7256,7 +7607,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        96
+        103
       ]
     ],
     "translation": "Learning"
@@ -7364,7 +7715,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
-        117
+        118
       ],
       [
         "src/views/card/index.tsx",
@@ -7464,7 +7815,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        188
+        187
       ]
     ],
     "translation": "Loading permissions..."
@@ -7512,7 +7863,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        96
+        103
       ]
     ],
     "translation": "Long-term"
@@ -7565,6 +7916,22 @@
     ],
     "translation": "magic link"
   },
+  "uYWUqA": {
+    "translation": "Mail",
+    "message": "Mail",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        158
+      ],
+      [
+        "src/views/domains/index.tsx",
+        412
+      ]
+    ]
+  },
   "DbZgsJ": {
     "message": "Make template",
     "placeholders": {},
@@ -7584,7 +7951,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextMembersModal.tsx",
-        51
+        53
       ],
       [
         "src/views/board/components/CardContextMenu.tsx",
@@ -7640,7 +8007,7 @@
     "origin": [
       [
         "src/components/FontSizeSelector.tsx",
-        8
+        9
       ],
       [
         "src/components/PriorityBadge.tsx",
@@ -7728,7 +8095,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        169
+        189
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -7840,7 +8207,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        107
+        103
       ]
     ],
     "translation": "Move board"
@@ -7852,7 +8219,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        64
+        60
       ]
     ],
     "translation": "Move board to another workspace"
@@ -7888,7 +8255,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        141
+        143
       ]
     ],
     "translation": "Move to workspace"
@@ -7954,6 +8321,14 @@
         134
       ],
       [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        137
+      ],
+      [
+        "src/views/domains/index.tsx",
+        408
+      ],
+      [
         "src/views/settings/components/NewWebhookModal.tsx",
         227
       ],
@@ -7971,7 +8346,7 @@
     "origin": [
       [
         "src/providers/keyboard-shortcuts.tsx",
-        55
+        54
       ]
     ],
     "translation": "Navigation"
@@ -8072,6 +8447,18 @@
     ],
     "translation": "New checklist"
   },
+  "8pK+Uz": {
+    "translation": "New domain",
+    "message": "New domain",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        336
+      ]
+    ]
+  },
   "WYwN1G": {
     "message": "New import",
     "placeholders": {},
@@ -8171,7 +8558,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        56
+        63
       ]
     ],
     "translation": "New Ticket"
@@ -8207,7 +8594,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        50
+        57
       ]
     ],
     "translation": "Newsletter"
@@ -8243,7 +8630,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        93
+        100
       ]
     ],
     "translation": "Next Steps"
@@ -8271,7 +8658,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        63
+        75
       ]
     ],
     "translation": "No {0}"
@@ -8283,7 +8670,7 @@
     "origin": [
       [
         "src/views/boards/components/BoardsList.tsx",
-        63
+        74
       ]
     ],
     "translation": "No archived boards"
@@ -8396,6 +8783,30 @@
     ],
     "translation": "No dates"
   },
+  "yjBnLY": {
+    "translation": "No domains match your filters.",
+    "message": "No domains match your filters.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        554
+      ]
+    ]
+  },
+  "8s7KAc": {
+    "translation": "No domains yet. Add one, or import your list from ClickUp.",
+    "message": "No domains yet. Add one, or import your list from ClickUp.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        401
+      ]
+    ]
+  },
   "sY2lzr": {
     "message": "No download URL available for this attachment.",
     "placeholders": {},
@@ -8427,7 +8838,7 @@
     "origin": [
       [
         "src/providers/keyboard-shortcuts.tsx",
-        334
+        333
       ]
     ],
     "translation": "No keyboard shortcuts registered."
@@ -8520,6 +8931,18 @@
     ],
     "translation": "No roles found for this workspace yet."
   },
+  "586DJb": {
+    "translation": "No status",
+    "message": "No status",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        169
+      ]
+    ]
+  },
   "TX0bT7": {
     "message": "No webhooks configured. Add a webhook to receive notifications.",
     "placeholders": {},
@@ -8531,6 +8954,34 @@
       ]
     ],
     "translation": "No webhooks configured. Add a webhook to receive notifications."
+  },
+  "IYb3i6": {
+    "translation": "Not approved – to be cancelled",
+    "message": "Not approved – to be cancelled",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/PaymentStatusBadge.tsx",
+        19
+      ]
+    ]
+  },
+  "1DBGsz": {
+    "translation": "Notes",
+    "message": "Notes",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        187
+      ],
+      [
+        "src/views/domains/index.tsx",
+        416
+      ]
+    ]
   },
   "UjTmsb": {
     "message": "Nothing has been logged for this day yet.",
@@ -8563,7 +9014,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        78
+        85
       ]
     ],
     "translation": "Offer"
@@ -8599,7 +9050,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        79
+        86
       ]
     ],
     "translation": "Onboarding"
@@ -8611,7 +9062,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        78
+        80
       ]
     ],
     "translation": "Once you delete your account, there is no going back. This action cannot be undone."
@@ -8627,6 +9078,18 @@
       ]
     ],
     "translation": "Once you delete your workspace, there is no going back. This action cannot be undone."
+  },
+  "BHVsgQ": {
+    "translation": "Only workspace admins can view this page.",
+    "message": "Only workspace admins can view this page.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        280
+      ]
+    ]
   },
   "69b7aE": {
     "message": "Open command menu",
@@ -8647,7 +9110,7 @@
     "origin": [
       [
         "src/providers/keyboard-shortcuts.tsx",
-        172
+        171
       ]
     ],
     "translation": "Open keyboard shortcuts"
@@ -8807,7 +9270,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        145
+        148
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8840,6 +9303,18 @@
     ],
     "translation": "Pages | {0}"
   },
+  "v4nCHK": {
+    "translation": "Paid",
+    "message": "Paid",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/PaymentStatusBadge.tsx",
+        15
+      ]
+    ]
+  },
   "Uworke": {
     "message": "Part-time",
     "placeholders": {},
@@ -8847,7 +9322,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        82
+        89
       ]
     ],
     "translation": "Part-time"
@@ -8936,6 +9411,18 @@
     ],
     "translation": "Passwords do not match"
   },
+  "m/oxkG": {
+    "translation": "Paste rows here",
+    "message": "Paste rows here",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainImportForm.tsx",
+        31
+      ]
+    ]
+  },
   "URAE3q": {
     "message": "Paused",
     "placeholders": {},
@@ -8963,6 +9450,18 @@
       ]
     ],
     "translation": "Payment frequency"
+  },
+  "MTQqrg": {
+    "translation": "Payment status",
+    "message": "Payment status",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        163
+      ]
+    ]
   },
   "UbRKMZ": {
     "message": "Pending",
@@ -9043,7 +9542,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        53
+        54
       ]
     ],
     "translation": "Permissions"
@@ -9055,7 +9554,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        83
+        82
       ]
     ],
     "translation": "Permissions reset"
@@ -9067,11 +9566,11 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        37
+        36
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        60
+        59
       ]
     ],
     "translation": "Permissions updated"
@@ -9083,7 +9582,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        86
+        93
       ]
     ],
     "translation": "Personal Project"
@@ -9135,7 +9634,7 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        35
+        38
       ]
     ],
     "translation": "Planned"
@@ -9147,7 +9646,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        90
+        97
       ]
     ],
     "translation": "Planning"
@@ -9259,7 +9758,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        75
+        74
       ]
     ],
     "translation": "Please select a file to upload."
@@ -9414,20 +9913,24 @@
         288
       ],
       [
+        "src/views/domains/index.tsx",
+        118
+      ],
+      [
         "src/views/members/components/DeleteMemberConfirmation.tsx",
         28
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        45
+        44
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        68
+        67
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        96
+        95
       ],
       [
         "src/views/members/components/InviteMemberForm.tsx",
@@ -9451,7 +9954,7 @@
       ],
       [
         "src/views/settings/components/Avatar.tsx",
-        205
+        201
       ],
       [
         "src/views/settings/components/DeleteAccountConfirmation.tsx",
@@ -9511,7 +10014,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
-        76
+        78
       ],
       [
         "src/views/board/components/CardContextMoveListModal.tsx",
@@ -9591,6 +10094,30 @@
       ]
     ],
     "translation": "Previous week"
+  },
+  "a7u1N9": {
+    "translation": "Price",
+    "message": "Price",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        414
+      ]
+    ]
+  },
+  "rImivA": {
+    "translation": "Price (₺)",
+    "message": "Price (₺)",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        177
+      ]
+    ]
   },
   "aHCEmh": {
     "message": "Pricing",
@@ -9727,7 +10254,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        194
+        190
       ]
     ],
     "translation": "Profile image updated"
@@ -9763,7 +10290,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        47
+        54
       ]
     ],
     "translation": "Publishing"
@@ -9775,7 +10302,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        66
+        73
       ]
     ],
     "translation": "Question"
@@ -9799,7 +10326,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        96
+        103
       ]
     ],
     "translation": "Quick Win"
@@ -9811,7 +10338,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        73
+        80
       ]
     ],
     "translation": "Recruitment"
@@ -9823,7 +10350,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        35
+        41
       ]
     ],
     "translation": "Rejected"
@@ -9847,7 +10374,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        82
+        89
       ]
     ],
     "translation": "Remote"
@@ -9883,7 +10410,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        150
+        152
       ]
     ],
     "translation": "Remove from favorites"
@@ -10083,6 +10610,22 @@
     ],
     "translation": "renamed checklist item to <0>{0}</0>"
   },
+  "oQjB9l": {
+    "translation": "Renewal date",
+    "message": "Renewal date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        149
+      ],
+      [
+        "src/views/domains/index.tsx",
+        413
+      ]
+    ]
+  },
   "YOzD/a": {
     "message": "Replace image",
     "placeholders": {},
@@ -10106,7 +10649,11 @@
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        35
+        36
+      ],
+      [
+        "src/views/domains/components/PaymentStatusBadge.tsx",
+        17
       ]
     ],
     "translation": "Requested"
@@ -10118,7 +10665,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        89
+        96
       ]
     ],
     "translation": "Research"
@@ -10130,7 +10677,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        253
+        252
       ]
     ],
     "translation": "Reset to role defaults"
@@ -10142,7 +10689,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        60
+        67
       ]
     ],
     "translation": "Resolution"
@@ -10222,7 +10769,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        92
+        99
       ]
     ],
     "translation": "Review"
@@ -10275,6 +10822,18 @@
     ],
     "translation": "Role updated"
   },
+  "qXd0qX": {
+    "translation": "Rows to import",
+    "message": "Rows to import",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainImportForm.tsx",
+        32
+      ]
+    ]
+  },
   "vAR/I8": {
     "message": "Run on your own infrastructure",
     "placeholders": {},
@@ -10325,8 +10884,12 @@
         202
       ],
       [
+        "src/views/domains/index.tsx",
+        430
+      ],
+      [
         "src/views/settings/components/Avatar.tsx",
-        292
+        288
       ],
       [
         "src/views/worklog/index.tsx",
@@ -10390,7 +10953,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        76
+        83
       ]
     ],
     "translation": "Screening"
@@ -10403,6 +10966,10 @@
       [
         "src/components/WorkspaceMenu.tsx",
         102
+      ],
+      [
+        "src/views/domains/index.tsx",
+        370
       ]
     ],
     "translation": "Search"
@@ -10418,6 +10985,18 @@
       ]
     ],
     "translation": "Search boards and cards..."
+  },
+  "h87y+2": {
+    "translation": "Search domains, providers, notes…",
+    "message": "Search domains, providers, notes…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/index.tsx",
+        369
+      ]
+    ]
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -10538,7 +11117,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        84
+        80
       ]
     ],
     "translation": "Select a workspace"
@@ -10666,7 +11245,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        82
+        89
       ]
     ],
     "translation": "Senior"
@@ -10678,7 +11257,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        98
+        100
       ]
     ],
     "translation": "Set a password to enable password-based login."
@@ -10710,11 +11289,11 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        93
+        95
       ],
       [
         "src/views/settings/AccountSettings.tsx",
-        105
+        107
       ],
       [
         "src/views/settings/components/ChangePasswordConfirmation.tsx",
@@ -10798,11 +11377,11 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        102
+        103
       ],
       [
         "src/components/SideNavigation.tsx",
-        181
+        201
       ]
     ],
     "translation": "Settings"
@@ -10862,7 +11441,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        49
+        48
       ]
     ],
     "translation": "Settings | Permissions"
@@ -11118,7 +11697,7 @@
     "origin": [
       [
         "src/components/FontSizeSelector.tsx",
-        7
+        8
       ]
     ],
     "translation": "Small"
@@ -11130,7 +11709,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        50
+        57
       ]
     ],
     "translation": "Social Media"
@@ -11188,6 +11767,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/domains/index.tsx",
+        117
+      ],
       [
         "src/views/worklog/index.tsx",
         93
@@ -11250,15 +11833,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        277
+        297
       ],
       [
         "src/components/SideNavigation.tsx",
-        278
+        298
       ],
       [
         "src/components/SideNavigation.tsx",
-        288
+        308
       ]
     ],
     "translation": "Start free trial"
@@ -11292,6 +11875,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/domains/index.tsx",
+        415
+      ],
       [
         "src/views/settings/components/WebhookList.tsx",
         232
@@ -11562,7 +12149,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        157
+        177
       ],
       [
         "src/views/boards/index.tsx",
@@ -11734,7 +12321,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        34
+        30
       ]
     ],
     "translation": "The board has been moved to {0}."
@@ -11758,7 +12345,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
-        69
+        71
       ]
     ],
     "translation": "The card has been duplicated."
@@ -11825,11 +12412,11 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        38
+        37
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        61
+        60
       ]
     ],
     "translation": "The member's permissions have been updated."
@@ -12005,7 +12592,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        84
+        83
       ]
     ],
     "translation": "This member's permissions have been reset to their role defaults."
@@ -12309,7 +12896,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        57
+        64
       ]
     ],
     "translation": "Triaging"
@@ -12593,7 +13180,7 @@
     "origin": [
       [
         "src/views/board/components/CardContextDuplicateModal.tsx",
-        75
+        77
       ],
       [
         "src/views/card/components/Dropdown.tsx",
@@ -12609,7 +13196,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        45
+        41
       ]
     ],
     "translation": "Unable to move board"
@@ -12669,7 +13256,7 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        95
+        94
       ]
     ],
     "translation": "Unable to reset permissions"
@@ -12877,11 +13464,11 @@
     "origin": [
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        44
+        43
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
-        67
+        66
       ]
     ],
     "translation": "Unable to update permissions"
@@ -12929,7 +13516,7 @@
     "origin": [
       [
         "src/views/board/components/BoardDropdown.tsx",
-        130
+        132
       ]
     ],
     "translation": "Unarchive board"
@@ -12969,7 +13556,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        35
+        37
       ]
     ],
     "translation": "Under Review"
@@ -13353,11 +13940,11 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        50
+        57
       ],
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        67
+        74
       ]
     ],
     "translation": "Urgent"
@@ -13505,7 +14092,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        50
+        57
       ]
     ],
     "translation": "Video"
@@ -13777,7 +14364,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        71
+        72
       ],
       [
         "src/views/settings/WebhookSettings.tsx",
@@ -13785,6 +14372,18 @@
       ]
     ],
     "translation": "Webhooks"
+  },
+  "On0aF2": {
+    "translation": "Website",
+    "message": "Website",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/domains/components/DomainAccountForm.tsx",
+        142
+      ]
+    ]
   },
   "zx4BuL": {
     "message": "Week",
@@ -13893,7 +14492,7 @@
     "origin": [
       [
         "src/components/SettingsLayout.tsx",
-        47
+        48
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -13925,7 +14524,7 @@
       ],
       [
         "src/views/public/boards/index.tsx",
-        75
+        76
       ]
     ],
     "translation": "Workspace"
@@ -14097,7 +14696,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        53
+        52
       ]
     ],
     "translation": "Workspace permissions"
@@ -14173,7 +14772,7 @@
     "origin": [
       [
         "src/views/boards/components/TemplateBoards.tsx",
-        43
+        50
       ]
     ],
     "translation": "Writing"
@@ -14225,7 +14824,7 @@
     "origin": [
       [
         "src/views/settings/AccountSettings.tsx",
-        97
+        99
       ]
     ],
     "translation": "You are about to change your password."
@@ -14297,7 +14896,7 @@
     "origin": [
       [
         "src/views/board/components/MoveBoardForm.tsx",
-        68
+        64
       ]
     ],
     "translation": "You don't have any other workspaces to move this board to."
@@ -14325,7 +14924,7 @@
       ],
       [
         "src/views/boards/components/BoardsList.tsx",
-        71
+        84
       ],
       [
         "src/views/boards/index.tsx",
@@ -14385,7 +14984,7 @@
     "origin": [
       [
         "src/views/settings/PermissionsSettings.tsx",
-        86
+        85
       ]
     ],
     "translation": "You need to be an admin to manage workspace permissions."
@@ -14605,7 +15204,7 @@
     "origin": [
       [
         "src/views/settings/components/Avatar.tsx",
-        195
+        191
       ]
     ],
     "translation": "Your profile image has been updated."

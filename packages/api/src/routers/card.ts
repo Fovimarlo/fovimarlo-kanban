@@ -1,6 +1,7 @@
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
+import type { CardPriority } from "@kan/shared/constants";
 import * as cardRepo from "@kan/db/repository/card.repo";
 import { CardLabelBoardError } from "@kan/db/repository/card.repo";
 import * as cardActivityRepo from "@kan/db/repository/cardActivity.repo";
@@ -9,12 +10,8 @@ import * as checklistRepo from "@kan/db/repository/checklist.repo";
 import * as labelRepo from "@kan/db/repository/label.repo";
 import * as listRepo from "@kan/db/repository/list.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
-import type { CardPriority } from "@kan/shared/constants";
 import { cardPriorities } from "@kan/shared/constants";
-import {
-  generateAttachmentUrl,
-  normalizeDescription,
-} from "@kan/shared/utils";
+import { generateAttachmentUrl, normalizeDescription } from "@kan/shared/utils";
 
 import {
   activityItemSchema,
@@ -1626,17 +1623,16 @@ export const cardRouter = createTRPCRouter({
       // point leaves a duplicate behind, and the caller retrying as the error
       // message suggests would make a second one.
       const sourceLabels = sourceCard.labels ?? [];
-      const sourceLabelRecords = input.copyLabels && sourceLabels.length
-        ? await labelRepo.getAllByPublicIds(
-            ctx.db,
-            sourceLabels.map((label) => label.publicId),
-          )
-        : [];
+      const sourceLabelRecords =
+        input.copyLabels && sourceLabels.length
+          ? await labelRepo.getAllByPublicIds(
+              ctx.db,
+              sourceLabels.map((label) => label.publicId),
+            )
+          : [];
 
       if (
-        sourceLabelRecords.some(
-          (label) => label.boardId !== targetList.boardId,
-        )
+        sourceLabelRecords.some((label) => label.boardId !== targetList.boardId)
       )
         throw new TRPCError({
           message: `Cannot copy labels to a list on a different board. Labels belong to a board, so duplicate with copyLabels: false when the target list is on another board.`,

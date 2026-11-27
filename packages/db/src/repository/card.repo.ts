@@ -281,7 +281,6 @@ export const assertCardLabelBoardsMatch = async (
           pair.labelId,
         );
     }
-
   }
 };
 

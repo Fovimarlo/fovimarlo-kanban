@@ -2,9 +2,9 @@ import { and, count, eq, inArray, isNull } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import { cardsToLabels, labels } from "@kan/db/schema";
+import { generateUID } from "@kan/shared/utils";
 
 import { assertCardLabelBoardsMatch } from "./card.repo";
-import { generateUID } from "@kan/shared/utils";
 
 export const getCount = async (db: dbClient) => {
   const result = await db

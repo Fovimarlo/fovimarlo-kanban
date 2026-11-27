@@ -1,5 +1,11 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
 import { TRPCError } from "@trpc/server";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+import * as importRepo from "@kan/db/repository/import.repo";
+import * as integrationsRepo from "@kan/db/repository/integration.repo";
+import * as workspaceRepo from "@kan/db/repository/workspace.repo";
+
+import { assertPermission } from "../utils/permissions";
 
 vi.mock("@kan/db/repository/integration.repo", () => ({
   getProviderForUser: vi.fn(),
@@ -21,11 +27,6 @@ vi.mock("../utils/encryption", () => ({
   decryptToken: vi.fn(() => "decrypted-github-token"),
 }));
 
-import * as integrationsRepo from "@kan/db/repository/integration.repo";
-import * as workspaceRepo from "@kan/db/repository/workspace.repo";
-import * as importRepo from "@kan/db/repository/import.repo";
-import { assertPermission } from "../utils/permissions";
-
 const mockGetProviderForUser =
   integrationsRepo.getProviderForUser as ReturnType<typeof vi.fn>;
 const mockWorkspaceGetByPublicId = workspaceRepo.getByPublicId as ReturnType<
@@ -40,7 +41,11 @@ const mockAssertPermission = assertPermission as ReturnType<typeof vi.fn>;
 // importBoards (Trello) already does, not just bare workspace membership.
 describe("import router - importProjects authorization", () => {
   const mockDb = {} as never;
-  const mockUser = { id: "guest-user-1", name: "Guest", email: "guest@example.com" };
+  const mockUser = {
+    id: "guest-user-1",
+    name: "Guest",
+    email: "guest@example.com",
+  };
   const mockWorkspace = { id: 1, publicId: "ws-123456789012" };
 
   beforeEach(() => {
@@ -51,7 +56,9 @@ describe("import router - importProjects authorization", () => {
     mockWorkspaceGetByPublicId.mockResolvedValue(mockWorkspace);
     mockImportCreate.mockResolvedValue({ id: 1 });
     global.fetch = vi.fn().mockResolvedValue({
-      json: async () => ({ errors: [{ message: "stop before board creation" }] }),
+      json: async () => ({
+        errors: [{ message: "stop before board creation" }],
+      }),
     }) as never;
   });
 
@@ -60,7 +67,8 @@ describe("import router - importProjects authorization", () => {
     mockAssertPermission.mockRejectedValue(
       new TRPCError({
         code: "FORBIDDEN",
-        message: "You do not have permission to perform this action (board:create)",
+        message:
+          "You do not have permission to perform this action (board:create)",
       }),
     );
 
