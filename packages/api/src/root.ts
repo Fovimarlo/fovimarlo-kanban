@@ -2,6 +2,7 @@ import { attachmentRouter } from "./routers/attachment";
 import { boardRouter } from "./routers/board";
 import { cardRouter } from "./routers/card";
 import { checklistRouter } from "./routers/checklist";
+import { customerRouter } from "./routers/customer";
 import { domainAccountRouter } from "./routers/domainAccount";
 import { feedbackRouter } from "./routers/feedback";
 import { healthRouter } from "./routers/health";
@@ -23,6 +24,7 @@ export const appRouter = createTRPCRouter({
   board: boardRouter,
   card: cardRouter,
   checklist: checklistRouter,
+  customer: customerRouter,
   domainAccount: domainAccountRouter,
   feedback: feedbackRouter,
   health: healthRouter,

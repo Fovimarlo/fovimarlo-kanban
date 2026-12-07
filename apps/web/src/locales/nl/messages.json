@@ -39,6 +39,22 @@
     ],
     "translation": ""
   },
+  "605xpB": {
+    "translation": "",
+    "message": "{0, plural, one {# customer} other {# customers}}",
+    "placeholders": {
+      "0": [
+        "customers.length"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/index.tsx",
+        384
+      ]
+    ]
+  },
   "PKdapJ": {
     "message": "{0, plural, one {# day ago} other {# days ago}}",
     "placeholders": {
@@ -159,6 +175,22 @@
       ]
     ],
     "translation": "{0} kaarten vervallen"
+  },
+  "bMQM91": {
+    "translation": "",
+    "message": "{0} copied to the clipboard.",
+    "placeholders": {
+      "0": [
+        "section.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        85
+      ]
+    ]
   },
   "TbaLi1": {
     "translation": "",
@@ -392,7 +424,6 @@
     "translation": "+ {overflowCount} meer"
   },
   "ier6kg": {
-    "translation": "",
     "message": "+{hiddenCount} more",
     "placeholders": {
       "hiddenCount": [
@@ -405,7 +436,8 @@
         "src/views/worklog/components/WorkLogMonthCalendar.tsx",
         128
       ]
-    ]
+    ],
+    "translation": ""
   },
   "be30i9": {
     "message": "$0",
@@ -621,6 +653,10 @@
         33
       ],
       [
+        "src/views/customers/statuses.ts",
+        13
+      ],
+      [
         "src/views/settings/components/NewWebhookModal.tsx",
         321
       ],
@@ -725,7 +761,6 @@
     "obsolete": true
   },
   "GoY1sa": {
-    "translation": "",
     "message": "Add an item... (type '@' to mention)",
     "placeholders": {},
     "comments": [],
@@ -734,7 +769,8 @@
         "src/views/card/components/NewChecklistItemForm.tsx",
         129
       ]
-    ]
+    ],
+    "translation": ""
   },
   "V8euYO": {
     "message": "Add attachment",
@@ -815,6 +851,22 @@
       ]
     ],
     "translation": "Voeg opmerking toe... (typ '/' om commando's te openen of '@' om te vermelden)"
+  },
+  "IswRMs": {
+    "translation": "",
+    "message": "Add customer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/index.tsx",
+        404
+      ],
+      [
+        "src/views/customers/index.tsx",
+        416
+      ]
+    ]
   },
   "gL/7jw": {
     "message": "Add description... (type '/' to open commands or '@' to mention)",
@@ -911,6 +963,22 @@
       ]
     ],
     "translation": ""
+  },
+  "RxFV0G": {
+    "translation": "",
+    "message": "Add section",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        287
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        501
+      ]
+    ]
   },
   "i/JrHT": {
     "message": "Add sub-page",
@@ -1772,7 +1840,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        122
+        123
       ],
       [
         "src/views/assigned/index.tsx",
@@ -2240,7 +2308,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        110
+        111
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -2875,6 +2943,26 @@
         77
       ],
       [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        141
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        174
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        279
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        472
+      ],
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        189
+      ],
+      [
         "src/views/domains/components/DomainAccountForm.tsx",
         203
       ],
@@ -3359,6 +3447,10 @@
         418
       ],
       [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        370
+      ],
+      [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
         179
       ],
@@ -3368,6 +3460,22 @@
       ]
     ],
     "translation": "Sluiten"
+  },
+  "EWPtMO": {
+    "translation": "",
+    "message": "Code",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        362
+      ],
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        133
+      ]
+    ]
   },
   "N2eHWq": {
     "message": "Code Block",
@@ -3524,6 +3632,18 @@
       ]
     ],
     "translation": "Volledige controle en eigenaarschap:"
+  },
+  "qqWcBV": {
+    "translation": "",
+    "message": "Completed",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/statuses.ts",
+        19
+      ]
+    ]
   },
   "Lt+ZP3": {
     "message": "completed a checklist item",
@@ -3788,6 +3908,34 @@
       ]
     ],
     "translation": "Converteer naar link"
+  },
+  "6V3Ea3": {
+    "translation": "",
+    "message": "Copied",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        84
+      ]
+    ]
+  },
+  "K3rHrY": {
+    "translation": "",
+    "message": "Copy {0}",
+    "placeholders": {
+      "0": [
+        "section.title"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        184
+      ]
+    ]
   },
   "F0YmUY": {
     "message": "Copy card link",
@@ -4325,6 +4473,46 @@
     ],
     "translation": "Klantenondersteuning"
   },
+  "NihQNk": {
+    "translation": "",
+    "message": "Customers",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        181
+      ],
+      [
+        "src/views/customers/index.tsx",
+        363
+      ],
+      [
+        "src/views/customers/index.tsx",
+        380
+      ]
+    ]
+  },
+  "oS+Pr7": {
+    "translation": "",
+    "message": "Customers | {0}",
+    "placeholders": {
+      "0": [
+        "workspace.name"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/index.tsx",
+        360
+      ],
+      [
+        "src/views/customers/index.tsx",
+        375
+      ]
+    ]
+  },
   "qLCIjd": {
     "message": "Daily log",
     "placeholders": {},
@@ -4332,7 +4520,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        136
+        137
       ],
       [
         "src/views/worklog/index.tsx",
@@ -4451,6 +4639,14 @@
         83
       ],
       [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        167
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        482
+      ],
+      [
         "src/views/domains/index.tsx",
         510
       ],
@@ -4477,11 +4673,16 @@
     "message": "Delete {0}",
     "placeholders": {
       "0": [
-        "account.name"
+        "account.name",
+        "section.title"
       ]
     },
     "comments": [],
     "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        201
+      ],
       [
         "src/views/domains/index.tsx",
         538
@@ -4588,6 +4789,18 @@
       ]
     ],
     "translation": "Reactie verwijderen"
+  },
+  "bPJyRN": {
+    "translation": "",
+    "message": "Delete customer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        465
+      ]
+    ]
   },
   "Qd9nQC": {
     "message": "Delete entry",
@@ -4968,7 +5181,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        163
+        164
       ],
       [
         "src/views/domains/index.tsx",
@@ -5217,6 +5430,30 @@
     ],
     "translation": ""
   },
+  "5Sa1Ss": {
+    "translation": "",
+    "message": "E-mail",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        418
+      ]
+    ]
+  },
+  "Vk04TN": {
+    "translation": "",
+    "message": "E-mail addresses",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        168
+      ]
+    ]
+  },
   "ePK91l": {
     "message": "Edit",
     "placeholders": {},
@@ -5237,11 +5474,16 @@
     "message": "Edit {0}",
     "placeholders": {
       "0": [
-        "account.name"
+        "account.name",
+        "section.title"
       ]
     },
     "comments": [],
     "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        193
+      ],
       [
         "src/views/domains/index.tsx",
         528
@@ -5276,6 +5518,18 @@
       ]
     ],
     "translation": "Reactie bewerken"
+  },
+  "VFvVc6": {
+    "translation": "",
+    "message": "Edit details",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        455
+      ]
+    ]
   },
   "BiSSQP": {
     "message": "Edit entry",
@@ -5428,6 +5682,34 @@
       ]
     ],
     "translation": "E-mailzichtbaarheid"
+  },
+  "kPPu0d": {
+    "translation": "",
+    "message": "Empty – click to add",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        218
+      ]
+    ]
+  },
+  "IrI9pg": {
+    "translation": "",
+    "message": "End date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        438
+      ],
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        166
+      ]
+    ]
   },
   "bFREhu": {
     "message": "End of list",
@@ -6245,6 +6527,18 @@
     ],
     "translation": "Vind antwoorden op veelgestelde vragen over Kan. Kun je niet vinden wat je zoekt? Neem gerust <0>contact met ons op</0>."
   },
+  "mOVw/w": {
+    "translation": "",
+    "message": "First meeting / On hold",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/statuses.ts",
+        11
+      ]
+    ]
+  },
   "q3il6U": {
     "message": "Font size",
     "placeholders": {},
@@ -6600,7 +6894,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        118
+        119
       ],
       [
         "src/pages/404.tsx",
@@ -6616,10 +6910,22 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        132
+        133
       ]
     ],
     "translation": ""
+  },
+  "Un5XB2": {
+    "translation": "",
+    "message": "Go to customers",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/components/SideNavigation.tsx",
+        191
+      ]
+    ]
   },
   "IiDacE": {
     "message": "Go to daily log",
@@ -6628,7 +6934,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        144
+        145
       ]
     ],
     "translation": ""
@@ -6640,7 +6946,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        171
+        172
       ]
     ],
     "translation": ""
@@ -6664,7 +6970,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        197
+        217
       ]
     ],
     "translation": "Ga naar leden"
@@ -6676,7 +6982,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        156
+        157
       ]
     ],
     "translation": ""
@@ -6688,7 +6994,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        209
+        229
       ]
     ],
     "translation": "Ga naar instellingen"
@@ -6700,7 +7006,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        185
+        205
       ]
     ],
     "translation": "Ga naar sjablonen"
@@ -7221,6 +7527,18 @@
     ],
     "translation": "Individuen"
   },
+  "nSkB8g": {
+    "translation": "",
+    "message": "Information",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        492
+      ]
+    ]
+  },
   "nbfdhU": {
     "message": "Integrations",
     "placeholders": {},
@@ -7260,6 +7578,22 @@
       ]
     ],
     "translation": "Interviewen"
+  },
+  "XP9GUn": {
+    "translation": "",
+    "message": "Invalid e-mail address: {0}",
+    "placeholders": {
+      "0": [
+        "invalidEmails.join(\", \")"
+      ]
+    },
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        174
+      ]
+    ]
   },
   "XILg0L": {
     "message": "Invalid email address",
@@ -8124,7 +8458,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        189
+        209
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -8198,7 +8532,6 @@
     "translation": "Maandag"
   },
   "HajiZl": {
-    "translation": "",
     "message": "Month",
     "placeholders": {},
     "comments": [],
@@ -8207,7 +8540,8 @@
         "src/views/worklog/index.tsx",
         396
       ]
-    ]
+    ],
+    "translation": ""
   },
   "+8Nek/": {
     "message": "Monthly",
@@ -8362,6 +8696,10 @@
         134
       ],
       [
+        "src/views/customers/components/CustomerForm.tsx",
+        128
+      ],
+      [
         "src/views/domains/components/DomainAccountForm.tsx",
         137
       ],
@@ -8487,6 +8825,18 @@
       ]
     ],
     "translation": "Nieuwe checklist"
+  },
+  "hFaby8": {
+    "translation": "",
+    "message": "New customer",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/index.tsx",
+        412
+      ]
+    ]
   },
   "8pK+Uz": {
     "message": "New domain",
@@ -8876,6 +9226,18 @@
     ],
     "translation": ""
   },
+  "pW/20i": {
+    "translation": "",
+    "message": "No information sections yet.",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        521
+      ]
+    ]
+  },
   "TXO5TM": {
     "message": "No keyboard shortcuts registered.",
     "placeholders": {},
@@ -8935,6 +9297,18 @@
       ]
     ],
     "translation": ""
+  },
+  "+X4ual": {
+    "translation": "",
+    "message": "No priority",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        157
+      ]
+    ]
   },
   "i30J2U": {
     "message": "No projects found",
@@ -9017,6 +9391,10 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        178
+      ],
       [
         "src/views/domains/components/DomainAccountForm.tsx",
         187
@@ -9124,11 +9502,27 @@
     ],
     "translation": "Zodra je je workspace verwijdert, is er geen weg terug. Deze actie kan niet ongedaan worden gemaakt."
   },
+  "qitPxp": {
+    "translation": "",
+    "message": "One-off",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/statuses.ts",
+        15
+      ]
+    ]
+  },
   "BHVsgQ": {
     "message": "Only workspace admins can view this page.",
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/customers/index.tsx",
+        366
+      ],
       [
         "src/views/domains/index.tsx",
         280
@@ -9161,7 +9555,6 @@
     "translation": "Sneltoetsen openen"
   },
   "Sdfccf": {
-    "translation": "",
     "message": "Open plan for {0}",
     "placeholders": {
       "0": [
@@ -9174,7 +9567,8 @@
         "src/views/worklog/components/WorkLogMonthCalendar.tsx",
         78
       ]
-    ]
+    ],
+    "translation": ""
   },
   "v+Wp++": {
     "message": "Open source",
@@ -9331,7 +9725,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        148
+        149
       ],
       [
         "src/utils/permission-category-label.ts",
@@ -9387,6 +9781,18 @@
       ]
     ],
     "translation": "Parttime"
+  },
+  "CTFFMZ": {
+    "translation": "",
+    "message": "Passive",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/statuses.ts",
+        17
+      ]
+    ]
   },
   "nG7mus": {
     "message": "Password already set",
@@ -9974,6 +10380,14 @@
         288
       ],
       [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        39
+      ],
+      [
+        "src/views/customers/index.tsx",
+        242
+      ],
+      [
         "src/views/domains/index.tsx",
         118
       ],
@@ -10236,6 +10650,10 @@
       [
         "src/views/card/index.tsx",
         165
+      ],
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        151
       ]
     ],
     "translation": ""
@@ -10949,6 +11367,14 @@
         202
       ],
       [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        144
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        409
+      ],
+      [
         "src/views/domains/index.tsx",
         430
       ],
@@ -11033,6 +11459,10 @@
         102
       ],
       [
+        "src/views/customers/index.tsx",
+        396
+      ],
+      [
         "src/views/domains/index.tsx",
         370
       ]
@@ -11062,6 +11492,18 @@
       ]
     ],
     "translation": ""
+  },
+  "wqc9Ux": {
+    "translation": "",
+    "message": "Search name, code, e-mail…",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/index.tsx",
+        395
+      ]
+    ]
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -11114,6 +11556,38 @@
       ]
     ],
     "translation": "Geheim mag niet meer dan 512 tekens bevatten"
+  },
+  "nkop4q": {
+    "translation": "",
+    "message": "Section content",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        127
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        274
+      ]
+    ]
+  },
+  "NfGi/M": {
+    "translation": "",
+    "message": "Section title",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        118
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        266
+      ]
+    ]
   },
   "a3LDKx": {
     "message": "Security",
@@ -11315,6 +11789,18 @@
     ],
     "translation": "Senior"
   },
+  "eewjqj": {
+    "translation": "",
+    "message": "Separate multiple addresses with commas",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        169
+      ]
+    ]
+  },
   "GXGbXi": {
     "message": "Set a password to enable password-based login.",
     "placeholders": {},
@@ -11446,7 +11932,7 @@
       ],
       [
         "src/components/SideNavigation.tsx",
-        201
+        221
       ]
     ],
     "translation": "Instellingen"
@@ -11833,6 +12319,14 @@
     "comments": [],
     "origin": [
       [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        38
+      ],
+      [
+        "src/views/customers/index.tsx",
+        241
+      ],
+      [
         "src/views/domains/index.tsx",
         117
       ],
@@ -11891,6 +12385,22 @@
     ],
     "translation": "Star op Github"
   },
+  "WAjFYI": {
+    "translation": "",
+    "message": "Start date",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        434
+      ],
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        165
+      ]
+    ]
+  },
   "4+JaWo": {
     "message": "Start free trial",
     "placeholders": {},
@@ -11898,15 +12408,15 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        297
+        317
       ],
       [
         "src/components/SideNavigation.tsx",
-        298
+        318
       ],
       [
         "src/components/SideNavigation.tsx",
-        308
+        328
       ]
     ],
     "translation": "Start gratis proefperiode"
@@ -11940,6 +12450,14 @@
     "placeholders": {},
     "comments": [],
     "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        392
+      ],
+      [
+        "src/views/customers/components/CustomerForm.tsx",
+        136
+      ],
       [
         "src/views/domains/index.tsx",
         415
@@ -12214,7 +12732,7 @@
     "origin": [
       [
         "src/components/SideNavigation.tsx",
-        177
+        197
       ],
       [
         "src/views/boards/index.tsx",
@@ -12795,7 +13313,6 @@
     "translation": "Ticket-ID gekopieerd naar klembord"
   },
   "jq+d/9": {
-    "translation": "",
     "message": "Tip: Enter adds a new item, Cmd/Ctrl + Enter saves.",
     "placeholders": {},
     "comments": [],
@@ -12804,7 +13321,8 @@
         "src/views/worklog/index.tsx",
         477
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Rf+r8d": {
     "message": "Tip: press Cmd/Ctrl + Enter to save.",
@@ -12842,6 +13360,18 @@
       ]
     ],
     "translation": "Titel (optioneel)"
+  },
+  "98QsQ7": {
+    "translation": "",
+    "message": "Title, e.g. Invoice details",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        262
+      ]
+    ]
   },
   "Se/UIp": {
     "message": "To Do",
@@ -14524,7 +15054,6 @@
     "translation": "Welke licentie gebruik je?"
   },
   "dBO2kj": {
-    "translation": "",
     "message": "What's on the plan? One item per line",
     "placeholders": {},
     "comments": [],
@@ -14533,7 +15062,8 @@
         "src/views/worklog/components/WorkLogEntryForm.tsx",
         129
       ]
-    ]
+    ],
+    "translation": ""
   },
   "H5G+qG": {
     "message": "What's the difference between Kan and Trello?",

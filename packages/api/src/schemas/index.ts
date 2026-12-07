@@ -59,3 +59,13 @@ export {
   domainAccountImportResponseSchema,
   domainPaymentStatusSchema,
 } from "./domainAccount";
+
+export {
+  customerListItemSchema,
+  customerDetailSchema,
+  customerSectionSchema,
+  customerMutationResponseSchema,
+  customerImportResponseSchema,
+  customerStatusSchema,
+  customerPrioritySchema,
+} from "./customer";

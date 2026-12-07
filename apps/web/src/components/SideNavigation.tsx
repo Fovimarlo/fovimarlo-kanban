@@ -8,6 +8,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useMemo, useState } from "react";
 import {
   HiBolt,
+  HiOutlineBuildingOffice2,
   HiOutlineCalendarDays,
   HiOutlineClipboardDocumentCheck,
   HiOutlineDocumentText,
@@ -169,6 +170,25 @@ export default function SideNavigation({
                 action: () => router.push("/domains"),
                 group: "NAVIGATION" as const,
                 description: t`Go to domains`,
+              },
+            },
+          ]
+        : []),
+      // Customers are only visible to workspace admins (enforced by the API too)
+      ...(isAdmin
+        ? [
+            {
+              name: t`Customers`,
+              href: "/customers",
+              staticIcon: (
+                <HiOutlineBuildingOffice2 className="h-[18px] w-[18px]" />
+              ),
+              keyboardShortcut: {
+                type: "SEQUENCE" as const,
+                strokes: [{ key: "G" }, { key: "U" }],
+                action: () => router.push("/customers"),
+                group: "NAVIGATION" as const,
+                description: t`Go to customers`,
               },
             },
           ]
