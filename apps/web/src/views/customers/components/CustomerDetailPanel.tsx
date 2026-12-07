@@ -24,6 +24,7 @@ import {
   CUSTOMER_STATUSES,
   customerStatusLabel,
 } from "../statuses";
+import { CustomerAttachments } from "./CustomerAttachments";
 import { CustomerForm } from "./CustomerForm";
 
 type CustomerDetail = RouterOutputs["customer"]["byId"];
@@ -210,14 +211,23 @@ function SectionBlock({
           {section.content}
         </p>
       ) : (
-        <button
-          type="button"
-          onClick={() => setIsEditing(true)}
-          className="text-sm italic text-light-800 hover:underline dark:text-dark-800"
-        >
-          {t`Empty – click to add`}
-        </button>
+        section.attachments.length === 0 && (
+          <button
+            type="button"
+            onClick={() => setIsEditing(true)}
+            className="text-sm italic text-light-800 hover:underline dark:text-dark-800"
+          >
+            {t`Empty – click to add`}
+          </button>
+        )
       )}
+      <div className="mt-2">
+        <CustomerAttachments
+          customerPublicId={customerPublicId}
+          sectionPublicId={section.publicId}
+          attachments={section.attachments}
+        />
+      </div>
     </div>
   );
 }
@@ -485,6 +495,16 @@ function CustomerDetailBody({
           </div>
         </div>
       )}
+
+      <section className="flex flex-col gap-2">
+        <h3 className="text-sm font-semibold text-light-1000 dark:text-dark-1000">
+          {t`Files`}
+        </h3>
+        <CustomerAttachments
+          customerPublicId={customerPublicId}
+          attachments={customer.attachments}
+        />
+      </section>
 
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">

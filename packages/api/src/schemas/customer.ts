@@ -34,21 +34,37 @@ export const customerListItemSchema = z.object({
   endDate: z.string().nullable(),
   notes: z.string().nullable(),
   sectionCount: z.number(),
+  attachmentCount: z.number(),
   createdAt: z.date(),
   updatedAt: z.date().nullable(),
 });
 
 // ─── customer.byId ───────────────────────────────────────────
+export const customerAttachmentSchema = z.object({
+  publicId: z.string(),
+  originalFilename: z.string(),
+  contentType: z.string(),
+  size: z.number(),
+  // Presigned download URL; null when storage is not configured
+  url: z.string().nullable(),
+  createdAt: z.date(),
+});
+
 export const customerSectionSchema = z.object({
   publicId: z.string(),
   title: z.string(),
   content: z.string().nullable(),
   index: z.number(),
+  attachments: z.array(customerAttachmentSchema),
 });
 
 export const customerDetailSchema = customerListItemSchema
-  .omit({ sectionCount: true })
-  .extend({ sections: z.array(customerSectionSchema) });
+  .omit({ sectionCount: true, attachmentCount: true })
+  .extend({
+    sections: z.array(customerSectionSchema),
+    // Files that do not belong to a section
+    attachments: z.array(customerAttachmentSchema),
+  });
 
 // ─── mutations ───────────────────────────────────────────────
 export const customerMutationResponseSchema = z.object({

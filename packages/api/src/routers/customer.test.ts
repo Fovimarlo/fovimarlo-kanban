@@ -1,13 +1,24 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+import type * as SharedUtils from "@kan/shared/utils";
 import * as customerRepo from "@kan/db/repository/customer.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
+import * as sharedUtils from "@kan/shared/utils";
 
 import { customerRouter } from "./customer";
 
+vi.mock("@kan/shared/utils", async (importOriginal) => ({
+  ...(await importOriginal<typeof SharedUtils>()),
+  deleteObject: vi.fn(),
+  generateAttachmentUrl: vi.fn((key: string) =>
+    Promise.resolve(`https://files.test/${key}`),
+  ),
+}));
 vi.mock("@kan/db/repository/customer.repo", () => ({
   create: vi.fn(),
+  getAttachmentByPublicId: vi.fn(),
+  softDeleteAttachment: vi.fn(),
   createSection: vi.fn(),
   getAllByWorkspaceId: vi.fn(),
   getByPublicId: vi.fn(),
@@ -116,14 +127,20 @@ describe("customer router", () => {
         createdAt: new Date(),
         updatedAt: null,
         sections: [{ publicId: "section-0001" }, { publicId: "section-0002" }],
+        attachments: [{ publicId: "attach-00001" }],
       },
     ]);
 
     const result = await caller.list({ workspacePublicId });
 
     expect(result).toHaveLength(1);
-    expect(result[0]).toMatchObject({ name: "Acme", sectionCount: 2 });
+    expect(result[0]).toMatchObject({
+      name: "Acme",
+      sectionCount: 2,
+      attachmentCount: 1,
+    });
     expect(result[0]).not.toHaveProperty("sections");
+    expect(result[0]).not.toHaveProperty("attachments");
   });
 
   it("skips previously imported and duplicate ClickUp tasks on import", async () => {
@@ -218,5 +235,96 @@ describe("customer router", () => {
       caller.deleteSection({ sectionPublicId }),
     ).rejects.toMatchObject({ code: "FORBIDDEN" });
     expect(customerRepo.softDeleteSection).not.toHaveBeenCalled();
+  });
+
+  it("groups files by section and signs their URLs", async () => {
+    mockMember("admin");
+    const file = (publicId: string, sectionId: number | null) => ({
+      publicId,
+      sectionId,
+      originalFilename: `${publicId}.pdf`,
+      contentType: "application/pdf",
+      size: 10,
+      s3Key: `key-${publicId}`,
+      createdAt: new Date(),
+    });
+    vi.mocked(customerRepo.getDetailByPublicId).mockResolvedValue({
+      publicId: customerPublicId,
+      name: "Acme",
+      code: null,
+      status: "active",
+      index: 0,
+      priority: null,
+      emails: [],
+      startDate: null,
+      endDate: null,
+      notes: null,
+      createdAt: new Date(),
+      updatedAt: null,
+      sections: [
+        {
+          id: 11,
+          publicId: "section-0011",
+          title: "Fatura",
+          content: null,
+          index: 0,
+        },
+      ],
+      attachments: [
+        file("in-section", 11),
+        file("loose", null),
+        // Section was deleted: shown with the customer's own files
+        file("orphan", 99),
+      ],
+    });
+
+    const result = await caller.byId({ customerPublicId });
+
+    expect(result.sections[0]?.attachments.map((a) => a.publicId)).toEqual([
+      "in-section",
+    ]);
+    expect(result.attachments.map((a) => a.publicId)).toEqual([
+      "loose",
+      "orphan",
+    ]);
+    expect(result.attachments[0]?.url).toBe("https://files.test/key-loose");
+    expect(result.attachments[0]).not.toHaveProperty("s3Key");
+    expect(result.attachments[0]).not.toHaveProperty("sectionId");
+  });
+
+  it("deletes a file and its stored object", async () => {
+    mockMember("admin");
+    vi.stubEnv("NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME", "bucket");
+    vi.mocked(customerRepo.getAttachmentByPublicId).mockResolvedValue({
+      id: 3,
+      s3Key: "ws/customers/x/file.pdf",
+      customer: { id: 5, workspaceId: 1, deletedAt: null },
+    });
+    vi.mocked(customerRepo.softDeleteAttachment).mockResolvedValue({
+      publicId: "attach-00003",
+    });
+
+    await caller.deleteAttachment({ attachmentPublicId: "attach-00003" });
+
+    expect(customerRepo.softDeleteAttachment).toHaveBeenCalledWith({}, 3);
+    expect(sharedUtils.deleteObject).toHaveBeenCalledWith(
+      "bucket",
+      "ws/customers/x/file.pdf",
+    );
+    vi.unstubAllEnvs();
+  });
+
+  it("does not let non-admins delete files", async () => {
+    mockMember("member");
+    vi.mocked(customerRepo.getAttachmentByPublicId).mockResolvedValue({
+      id: 3,
+      s3Key: "key",
+      customer: { id: 5, workspaceId: 1, deletedAt: null },
+    });
+
+    await expect(
+      caller.deleteAttachment({ attachmentPublicId: "attach-00003" }),
+    ).rejects.toMatchObject({ code: "FORBIDDEN" });
+    expect(customerRepo.softDeleteAttachment).not.toHaveBeenCalled();
   });
 });

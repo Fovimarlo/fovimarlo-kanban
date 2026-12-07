@@ -64,6 +64,7 @@ export {
   customerListItemSchema,
   customerDetailSchema,
   customerSectionSchema,
+  customerAttachmentSchema,
   customerMutationResponseSchema,
   customerImportResponseSchema,
   customerStatusSchema,

@@ -2,7 +2,11 @@ import { and, asc, eq, inArray, isNull, sql } from "drizzle-orm";
 
 import type { dbClient } from "@kan/db/client";
 import type { CardPriority, CustomerStatus } from "@kan/db/schema";
-import { customers, customerSections } from "@kan/db/schema";
+import {
+  customerAttachments,
+  customers,
+  customerSections,
+} from "@kan/db/schema";
 import { generateUID } from "@kan/shared/utils";
 
 export interface CustomerFields {
@@ -50,6 +54,10 @@ export const getAllByWorkspaceId = (db: dbClient, workspaceId: number) => {
       sections: {
         columns: { publicId: true },
         where: isNull(customerSections.deletedAt),
+      },
+      attachments: {
+        columns: { publicId: true },
+        where: isNull(customerAttachments.deletedAt),
       },
     },
     where: and(
@@ -107,6 +115,7 @@ export const getDetailByPublicId = (db: dbClient, customerPublicId: string) => {
     with: {
       sections: {
         columns: {
+          id: true,
           publicId: true,
           title: true,
           content: true,
@@ -114,6 +123,22 @@ export const getDetailByPublicId = (db: dbClient, customerPublicId: string) => {
         },
         where: isNull(customerSections.deletedAt),
         orderBy: [asc(customerSections.index), asc(customerSections.id)],
+      },
+      attachments: {
+        columns: {
+          publicId: true,
+          sectionId: true,
+          originalFilename: true,
+          contentType: true,
+          size: true,
+          s3Key: true,
+          createdAt: true,
+        },
+        where: isNull(customerAttachments.deletedAt),
+        orderBy: [
+          asc(customerAttachments.createdAt),
+          asc(customerAttachments.id),
+        ],
       },
     },
     where: and(
@@ -387,16 +412,92 @@ export const updateSection = async (
 };
 
 export const softDeleteSection = async (db: dbClient, sectionId: number) => {
+  return db.transaction(async (tx) => {
+    const deletedAt = new Date();
+    const [result] = await tx
+      .update(customerSections)
+      .set({ deletedAt })
+      .where(
+        and(
+          eq(customerSections.id, sectionId),
+          isNull(customerSections.deletedAt),
+        ),
+      )
+      .returning({ publicId: customerSections.publicId });
+
+    // Files of a deleted section go with it
+    await tx
+      .update(customerAttachments)
+      .set({ deletedAt })
+      .where(
+        and(
+          eq(customerAttachments.sectionId, sectionId),
+          isNull(customerAttachments.deletedAt),
+        ),
+      );
+
+    return result;
+  });
+};
+
+// ─── Attachments ─────────────────────────────────────────────
+
+export const createAttachment = async (
+  db: dbClient,
+  args: {
+    customerId: number;
+    sectionId: number | null;
+    filename: string;
+    originalFilename: string;
+    contentType: string;
+    size: number;
+    s3Key: string;
+    createdBy: string;
+  },
+) => {
   const [result] = await db
-    .update(customerSections)
+    .insert(customerAttachments)
+    .values({ ...args, publicId: generateUID() })
+    .returning({
+      publicId: customerAttachments.publicId,
+      originalFilename: customerAttachments.originalFilename,
+    });
+
+  return result;
+};
+
+export const getAttachmentByPublicId = (
+  db: dbClient,
+  attachmentPublicId: string,
+) => {
+  return db.query.customerAttachments.findFirst({
+    columns: { id: true, s3Key: true },
+    with: {
+      customer: {
+        columns: { id: true, workspaceId: true, deletedAt: true },
+      },
+    },
+    where: and(
+      eq(customerAttachments.publicId, attachmentPublicId),
+      isNull(customerAttachments.deletedAt),
+    ),
+  });
+};
+
+export const softDeleteAttachment = async (
+  db: dbClient,
+  attachmentId: number,
+) => {
+  const [result] = await db
+    .update(customerAttachments)
     .set({ deletedAt: new Date() })
     .where(
       and(
-        eq(customerSections.id, sectionId),
-        isNull(customerSections.deletedAt),
+        eq(customerAttachments.id, attachmentId),
+        isNull(customerAttachments.deletedAt),
       ),
     )
-    .returning({ publicId: customerSections.publicId });
+    .returning({ publicId: customerAttachments.publicId });
 
   return result;
 };

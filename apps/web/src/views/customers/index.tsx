@@ -25,6 +25,7 @@ import { plural, t } from "@lingui/core/macro";
 import { useEffect, useMemo, useState } from "react";
 import {
   HiOutlineEnvelope,
+  HiOutlinePaperClip,
   HiOutlinePlus,
   HiOutlineSquares2X2,
 } from "react-icons/hi2";
@@ -106,13 +107,27 @@ function CustomerCard({
           <span className="truncate">{customer.emails[0]}</span>
         </span>
       )}
-      {(customer.priority ?? customer.sectionCount > 0) && (
+      {(!!customer.priority ||
+        customer.sectionCount > 0 ||
+        customer.attachmentCount > 0) && (
         <div className="flex flex-wrap items-center gap-2">
           {customer.priority && <PriorityBadge priority={customer.priority} />}
           {customer.sectionCount > 0 && (
-            <span className="flex items-center gap-0.5 text-[10px] text-light-900 dark:text-dark-900">
+            <span
+              className="flex items-center gap-0.5 text-[10px] text-light-900 dark:text-dark-900"
+              title={t`Information sections`}
+            >
               <HiOutlineSquares2X2 className="h-3 w-3" />
               {customer.sectionCount}
+            </span>
+          )}
+          {customer.attachmentCount > 0 && (
+            <span
+              className="flex items-center gap-0.5 text-[10px] text-light-900 dark:text-dark-900"
+              title={t`Files`}
+            >
+              <HiOutlinePaperClip className="h-3 w-3" />
+              {customer.attachmentCount}
             </span>
           )}
         </div>

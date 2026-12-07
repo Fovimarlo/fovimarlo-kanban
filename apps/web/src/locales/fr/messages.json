@@ -40,7 +40,6 @@
     "translation": ""
   },
   "605xpB": {
-    "translation": "",
     "message": "{0, plural, one {# customer} other {# customers}}",
     "placeholders": {
       "0": [
@@ -51,9 +50,10 @@
     "origin": [
       [
         "src/views/customers/index.tsx",
-        384
+        399
       ]
-    ]
+    ],
+    "translation": ""
   },
   "PKdapJ": {
     "message": "{0, plural, one {# day ago} other {# days ago}}",
@@ -177,7 +177,6 @@
     "translation": "{0} cartes à échéance"
   },
   "bMQM91": {
-    "translation": "",
     "message": "{0} copied to the clipboard.",
     "placeholders": {
       "0": [
@@ -188,9 +187,10 @@
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        85
+        86
       ]
-    ]
+    ],
+    "translation": ""
   },
   "TbaLi1": {
     "translation": "",
@@ -853,20 +853,20 @@
     "translation": "Ajouter un commentaire... (tapez « / » pour ouvrir les commandes ou « @ » pour mentionner)"
   },
   "IswRMs": {
-    "translation": "",
     "message": "Add customer",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/index.tsx",
-        404
+        419
       ],
       [
         "src/views/customers/index.tsx",
-        416
+        431
       ]
-    ]
+    ],
+    "translation": ""
   },
   "gL/7jw": {
     "message": "Add description... (type '/' to open commands or '@' to mention)",
@@ -965,20 +965,20 @@
     "translation": ""
   },
   "RxFV0G": {
-    "translation": "",
     "message": "Add section",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        287
+        297
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        501
+        521
       ]
-    ]
+    ],
+    "translation": ""
   },
   "i/JrHT": {
     "message": "Add sub-page",
@@ -1876,6 +1876,18 @@
       ]
     ],
     "translation": "Assignés"
+  },
+  "x9ecE4": {
+    "translation": "",
+    "message": "Attach file",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerAttachments.tsx",
+        152
+      ]
+    ]
   },
   "N7m8E+": {
     "message": "Attach files",
@@ -2943,20 +2955,24 @@
         77
       ],
       [
-        "src/views/customers/components/CustomerDetailPanel.tsx",
-        141
+        "src/views/customers/components/CustomerAttachments.tsx",
+        113
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        174
+        142
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        279
+        175
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        472
+        289
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        482
       ],
       [
         "src/views/customers/components/CustomerForm.tsx",
@@ -3448,7 +3464,7 @@
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        370
+        380
       ],
       [
         "src/views/members/components/EditMemberPermissionsModal.tsx",
@@ -3462,20 +3478,20 @@
     "translation": "Fermer"
   },
   "EWPtMO": {
-    "translation": "",
     "message": "Code",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        362
+        372
       ],
       [
         "src/views/customers/components/CustomerForm.tsx",
         133
       ]
-    ]
+    ],
+    "translation": ""
   },
   "N2eHWq": {
     "message": "Code Block",
@@ -3634,7 +3650,6 @@
     "translation": "Contrôle et propriété complets :"
   },
   "qqWcBV": {
-    "translation": "",
     "message": "Completed",
     "placeholders": {},
     "comments": [],
@@ -3643,7 +3658,8 @@
         "src/views/customers/statuses.ts",
         19
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Lt+ZP3": {
     "message": "completed a checklist item",
@@ -3910,19 +3926,18 @@
     "translation": "Convertir en lien"
   },
   "6V3Ea3": {
-    "translation": "",
     "message": "Copied",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        84
+        85
       ]
-    ]
+    ],
+    "translation": ""
   },
   "K3rHrY": {
-    "translation": "",
     "message": "Copy {0}",
     "placeholders": {
       "0": [
@@ -3933,9 +3948,10 @@
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        184
+        185
       ]
-    ]
+    ],
+    "translation": ""
   },
   "F0YmUY": {
     "message": "Copy card link",
@@ -4474,7 +4490,6 @@
     "translation": "Support client"
   },
   "NihQNk": {
-    "translation": "",
     "message": "Customers",
     "placeholders": {},
     "comments": [],
@@ -4485,16 +4500,16 @@
       ],
       [
         "src/views/customers/index.tsx",
-        363
+        378
       ],
       [
         "src/views/customers/index.tsx",
-        380
+        395
       ]
-    ]
+    ],
+    "translation": ""
   },
   "oS+Pr7": {
-    "translation": "",
     "message": "Customers | {0}",
     "placeholders": {
       "0": [
@@ -4505,13 +4520,14 @@
     "origin": [
       [
         "src/views/customers/index.tsx",
-        360
+        375
       ],
       [
         "src/views/customers/index.tsx",
-        375
+        390
       ]
-    ]
+    ],
+    "translation": ""
   },
   "qLCIjd": {
     "message": "Daily log",
@@ -4639,12 +4655,16 @@
         83
       ],
       [
-        "src/views/customers/components/CustomerDetailPanel.tsx",
-        167
+        "src/views/customers/components/CustomerAttachments.tsx",
+        106
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        482
+        168
+      ],
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        492
       ],
       [
         "src/views/domains/index.tsx",
@@ -4674,14 +4694,19 @@
     "placeholders": {
       "0": [
         "account.name",
+        "attachment.originalFilename",
         "section.title"
       ]
     },
     "comments": [],
     "origin": [
       [
+        "src/views/customers/components/CustomerAttachments.tsx",
+        121
+      ],
+      [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        201
+        202
       ],
       [
         "src/views/domains/index.tsx",
@@ -4791,16 +4816,16 @@
     "translation": "Supprimer le commentaire"
   },
   "bPJyRN": {
-    "translation": "",
     "message": "Delete customer",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        465
+        475
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Qd9nQC": {
     "message": "Delete entry",
@@ -5431,19 +5456,18 @@
     "translation": ""
   },
   "5Sa1Ss": {
-    "translation": "",
     "message": "E-mail",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        418
+        428
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Vk04TN": {
-    "translation": "",
     "message": "E-mail addresses",
     "placeholders": {},
     "comments": [],
@@ -5452,7 +5476,8 @@
         "src/views/customers/components/CustomerForm.tsx",
         168
       ]
-    ]
+    ],
+    "translation": ""
   },
   "ePK91l": {
     "message": "Edit",
@@ -5482,7 +5507,7 @@
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        193
+        194
       ],
       [
         "src/views/domains/index.tsx",
@@ -5520,16 +5545,16 @@
     "translation": "Modifier le commentaire"
   },
   "VFvVc6": {
-    "translation": "",
     "message": "Edit details",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        455
+        465
       ]
-    ]
+    ],
+    "translation": ""
   },
   "BiSSQP": {
     "message": "Edit entry",
@@ -5684,32 +5709,32 @@
     "translation": "Visibilité de l'e-mail"
   },
   "kPPu0d": {
-    "translation": "",
     "message": "Empty – click to add",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        218
+        220
       ]
-    ]
+    ],
+    "translation": ""
   },
   "IrI9pg": {
-    "translation": "",
     "message": "End date",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        438
+        448
       ],
       [
         "src/views/customers/components/CustomerForm.tsx",
         166
       ]
-    ]
+    ],
+    "translation": ""
   },
   "bFREhu": {
     "message": "End of list",
@@ -6307,6 +6332,10 @@
       [
         "src/hooks/useCardAttachmentUpload.ts",
         87
+      ],
+      [
+        "src/views/customers/useCustomerAttachmentUpload.ts",
+        76
       ]
     ],
     "translation": "Échec du téléchargement de la pièce jointe. Veuillez réessayer."
@@ -6447,6 +6476,10 @@
       [
         "src/views/board/components/BoardBackgroundForm.tsx",
         66
+      ],
+      [
+        "src/views/customers/useCustomerAttachmentUpload.ts",
+        30
       ]
     ],
     "translation": ""
@@ -6463,6 +6496,22 @@
     ],
     "translation": "Téléchargement de fichiers"
   },
+  "sER+bs": {
+    "translation": "",
+    "message": "Files",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/components/CustomerDetailPanel.tsx",
+        501
+      ],
+      [
+        "src/views/customers/index.tsx",
+        127
+      ]
+    ]
+  },
   "FpVAJ1": {
     "message": "Files must be smaller than 50MB: {0}",
     "placeholders": {
@@ -6475,6 +6524,10 @@
       [
         "src/hooks/useCardAttachmentUpload.ts",
         38
+      ],
+      [
+        "src/views/customers/useCustomerAttachmentUpload.ts",
+        31
       ]
     ],
     "translation": ""
@@ -6528,7 +6581,6 @@
     "translation": "Trouvez des réponses aux questions courantes sur Kan. Vous ne trouvez pas ce que vous cherchez ? N'hésitez pas à <0>nous contacter</0>."
   },
   "mOVw/w": {
-    "translation": "",
     "message": "First meeting / On hold",
     "placeholders": {},
     "comments": [],
@@ -6537,7 +6589,8 @@
         "src/views/customers/statuses.ts",
         11
       ]
-    ]
+    ],
+    "translation": ""
   },
   "q3il6U": {
     "message": "Font size",
@@ -6916,7 +6969,6 @@
     "translation": ""
   },
   "Un5XB2": {
-    "translation": "",
     "message": "Go to customers",
     "placeholders": {},
     "comments": [],
@@ -6925,7 +6977,8 @@
         "src/components/SideNavigation.tsx",
         191
       ]
-    ]
+    ],
+    "translation": ""
   },
   "IiDacE": {
     "message": "Go to daily log",
@@ -7528,14 +7581,26 @@
     "translation": "Particuliers"
   },
   "nSkB8g": {
-    "translation": "",
     "message": "Information",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        492
+        512
+      ]
+    ],
+    "translation": ""
+  },
+  "mPEKfi": {
+    "translation": "",
+    "message": "Information sections",
+    "placeholders": {},
+    "comments": [],
+    "origin": [
+      [
+        "src/views/customers/index.tsx",
+        118
       ]
     ]
   },
@@ -7580,7 +7645,6 @@
     "translation": "Entretien"
   },
   "XP9GUn": {
-    "translation": "",
     "message": "Invalid e-mail address: {0}",
     "placeholders": {
       "0": [
@@ -7593,7 +7657,8 @@
         "src/views/customers/components/CustomerForm.tsx",
         174
       ]
-    ]
+    ],
+    "translation": ""
   },
   "XILg0L": {
     "message": "Invalid email address",
@@ -8827,16 +8892,16 @@
     "translation": "Nouvelle checklist"
   },
   "hFaby8": {
-    "translation": "",
     "message": "New customer",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/index.tsx",
-        412
+        427
       ]
-    ]
+    ],
+    "translation": ""
   },
   "8pK+Uz": {
     "message": "New domain",
@@ -9227,16 +9292,16 @@
     "translation": ""
   },
   "pW/20i": {
-    "translation": "",
     "message": "No information sections yet.",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        521
+        541
       ]
-    ]
+    ],
+    "translation": ""
   },
   "TXO5TM": {
     "message": "No keyboard shortcuts registered.",
@@ -9299,7 +9364,6 @@
     "translation": ""
   },
   "+X4ual": {
-    "translation": "",
     "message": "No priority",
     "placeholders": {},
     "comments": [],
@@ -9308,7 +9372,8 @@
         "src/views/customers/components/CustomerForm.tsx",
         157
       ]
-    ]
+    ],
+    "translation": ""
   },
   "i30J2U": {
     "message": "No projects found",
@@ -9503,7 +9568,6 @@
     "translation": "Une fois votre espace de travail supprimé, il n'y a pas de retour en arrière possible. Cette action ne peut pas être annulée."
   },
   "qitPxp": {
-    "translation": "",
     "message": "One-off",
     "placeholders": {},
     "comments": [],
@@ -9512,7 +9576,8 @@
         "src/views/customers/statuses.ts",
         15
       ]
-    ]
+    ],
+    "translation": ""
   },
   "BHVsgQ": {
     "message": "Only workspace admins can view this page.",
@@ -9521,7 +9586,7 @@
     "origin": [
       [
         "src/views/customers/index.tsx",
-        366
+        381
       ],
       [
         "src/views/domains/index.tsx",
@@ -9783,7 +9848,6 @@
     "translation": "Temps partiel"
   },
   "CTFFMZ": {
-    "translation": "",
     "message": "Passive",
     "placeholders": {},
     "comments": [],
@@ -9792,7 +9856,8 @@
         "src/views/customers/statuses.ts",
         17
       ]
-    ]
+    ],
+    "translation": ""
   },
   "nG7mus": {
     "message": "Password already set",
@@ -10380,12 +10445,16 @@
         288
       ],
       [
+        "src/views/customers/components/CustomerAttachments.tsx",
+        55
+      ],
+      [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        39
+        40
       ],
       [
         "src/views/customers/index.tsx",
-        242
+        257
       ],
       [
         "src/views/domains/index.tsx",
@@ -11368,11 +11437,11 @@
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        144
+        145
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        409
+        419
       ],
       [
         "src/views/domains/index.tsx",
@@ -11460,7 +11529,7 @@
       ],
       [
         "src/views/customers/index.tsx",
-        396
+        411
       ],
       [
         "src/views/domains/index.tsx",
@@ -11494,16 +11563,16 @@
     "translation": ""
   },
   "wqc9Ux": {
-    "translation": "",
     "message": "Search name, code, e-mail…",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/index.tsx",
-        395
+        410
       ]
-    ]
+    ],
+    "translation": ""
   },
   "66Jmqh": {
     "message": "Seat limit reached",
@@ -11558,36 +11627,36 @@
     "translation": "Le secret ne peut pas dépasser 512 caractères"
   },
   "nkop4q": {
-    "translation": "",
     "message": "Section content",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        127
+        128
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        274
+        284
       ]
-    ]
+    ],
+    "translation": ""
   },
   "NfGi/M": {
-    "translation": "",
     "message": "Section title",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        118
+        119
       ],
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        266
+        276
       ]
-    ]
+    ],
+    "translation": ""
   },
   "a3LDKx": {
     "message": "Security",
@@ -11790,7 +11859,6 @@
     "translation": "Senior"
   },
   "eewjqj": {
-    "translation": "",
     "message": "Separate multiple addresses with commas",
     "placeholders": {},
     "comments": [],
@@ -11799,7 +11867,8 @@
         "src/views/customers/components/CustomerForm.tsx",
         169
       ]
-    ]
+    ],
+    "translation": ""
   },
   "GXGbXi": {
     "message": "Set a password to enable password-based login.",
@@ -12319,12 +12388,16 @@
     "comments": [],
     "origin": [
       [
+        "src/views/customers/components/CustomerAttachments.tsx",
+        54
+      ],
+      [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        38
+        39
       ],
       [
         "src/views/customers/index.tsx",
-        241
+        256
       ],
       [
         "src/views/domains/index.tsx",
@@ -12386,20 +12459,20 @@
     "translation": "Mettre une étoile sur Github"
   },
   "WAjFYI": {
-    "translation": "",
     "message": "Start date",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        434
+        444
       ],
       [
         "src/views/customers/components/CustomerForm.tsx",
         165
       ]
-    ]
+    ],
+    "translation": ""
   },
   "4+JaWo": {
     "message": "Start free trial",
@@ -12452,7 +12525,7 @@
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        392
+        402
       ],
       [
         "src/views/customers/components/CustomerForm.tsx",
@@ -13362,16 +13435,16 @@
     "translation": "Titre (facultatif)"
   },
   "98QsQ7": {
-    "translation": "",
     "message": "Title, e.g. Invoice details",
     "placeholders": {},
     "comments": [],
     "origin": [
       [
         "src/views/customers/components/CustomerDetailPanel.tsx",
-        262
+        272
       ]
-    ]
+    ],
+    "translation": ""
   },
   "Se/UIp": {
     "message": "To Do",
@@ -14513,6 +14586,10 @@
       [
         "src/views/board/components/BoardBackgroundForm.tsx",
         96
+      ],
+      [
+        "src/views/customers/useCustomerAttachmentUpload.ts",
+        75
       ]
     ],
     "translation": "Échec du téléchargement"

@@ -5,6 +5,8 @@ import type { dbClient } from "@kan/db/client";
 import * as customerRepo from "@kan/db/repository/customer.repo";
 import * as permissionRepo from "@kan/db/repository/permission.repo";
 import * as workspaceRepo from "@kan/db/repository/workspace.repo";
+import { createLogger } from "@kan/logger";
+import { deleteObject, generateAttachmentUrl } from "@kan/shared/utils";
 
 import {
   customerDetailSchema,
@@ -15,6 +17,8 @@ import {
   customerStatusSchema,
 } from "../schemas";
 import { createTRPCRouter, protectedProcedure } from "../trpc";
+
+const log = createLogger("customer");
 
 const MAX_IMPORT_ROWS = 1000;
 const MAX_SECTIONS = 50;
@@ -181,9 +185,10 @@ export const customerRouter = createTRPCRouter({
         workspace.id,
       );
 
-      return customers.map(({ sections, ...customer }) => ({
+      return customers.map(({ sections, attachments, ...customer }) => ({
         ...customer,
         sectionCount: sections.length,
+        attachmentCount: attachments.length,
       }));
     }),
   byId: protectedProcedure
@@ -209,7 +214,35 @@ export const customerRouter = createTRPCRouter({
       );
       if (!customer) throw customerNotFound(input.customerPublicId);
 
-      return customer;
+      const { sections, attachments, ...fields } = customer;
+      const withUrls = await Promise.all(
+        attachments.map(async ({ s3Key, ...attachment }) => ({
+          ...attachment,
+          url: await generateAttachmentUrl(s3Key),
+        })),
+      );
+      const sectionIds = new Set(sections.map((section) => section.id));
+      const toOutput = (
+        items: typeof withUrls,
+      ): Omit<(typeof withUrls)[number], "sectionId">[] =>
+        items.map(({ sectionId: _sectionId, ...attachment }) => attachment);
+
+      return {
+        ...fields,
+        sections: sections.map(({ id, ...section }) => ({
+          ...section,
+          attachments: toOutput(
+            withUrls.filter((attachment) => attachment.sectionId === id),
+          ),
+        })),
+        attachments: toOutput(
+          withUrls.filter(
+            (attachment) =>
+              attachment.sectionId == null ||
+              !sectionIds.has(attachment.sectionId),
+          ),
+        ),
+      };
     }),
   create: protectedProcedure
     .meta({
@@ -471,6 +504,54 @@ export const customerRouter = createTRPCRouter({
 
       const result = await customerRepo.softDeleteSection(ctx.db, section.id);
       if (!result) throw failed("delete section");
+
+      return result;
+    }),
+  deleteAttachment: protectedProcedure
+    .meta({
+      openapi: {
+        summary: "Delete a customer attachment",
+        method: "DELETE",
+        path: "/customer-attachments/{attachmentPublicId}",
+        description: "Deletes a file of a customer (admins only)",
+        tags: ["Customers"],
+        protect: true,
+      },
+    })
+    .input(z.object({ attachmentPublicId: z.string().min(12) }))
+    .output(customerMutationResponseSchema)
+    .mutation(async ({ ctx, input }) => {
+      const userId = requireUserId(ctx.user?.id);
+      const attachment = await customerRepo.getAttachmentByPublicId(
+        ctx.db,
+        input.attachmentPublicId,
+      );
+
+      if (!attachment || attachment.customer.deletedAt)
+        throw new TRPCError({
+          message: `Attachment with public ID ${input.attachmentPublicId} not found`,
+          code: "NOT_FOUND",
+        });
+
+      await assertAdmin(ctx.db, userId, attachment.customer.workspaceId);
+
+      const result = await customerRepo.softDeleteAttachment(
+        ctx.db,
+        attachment.id,
+      );
+      if (!result) throw failed("delete attachment");
+
+      const bucket = process.env.NEXT_PUBLIC_ATTACHMENTS_BUCKET_NAME;
+      if (bucket) {
+        try {
+          await deleteObject(bucket, attachment.s3Key);
+        } catch (error) {
+          log.error(
+            { err: error, s3Key: attachment.s3Key },
+            "Failed to delete customer attachment from storage",
+          );
+        }
+      }
 
       return result;
     }),

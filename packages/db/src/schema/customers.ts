@@ -90,16 +90,65 @@ export const customerSections = pgTable(
   (table) => [index("customer_section_customer_idx").on(table.customerId)],
 ).enableRLS();
 
+/**
+ * Files stored in the attachments bucket, belonging to a customer and
+ * optionally to one of its sections.
+ */
+export const customerAttachments = pgTable(
+  "customer_attachment",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    publicId: varchar("publicId", { length: 12 }).notNull().unique(),
+    customerId: bigint("customerId", { mode: "number" })
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    sectionId: bigint("sectionId", { mode: "number" }).references(
+      () => customerSections.id,
+      { onDelete: "set null" },
+    ),
+    filename: varchar("filename", { length: 255 }).notNull(),
+    originalFilename: varchar("originalFilename", { length: 255 }).notNull(),
+    contentType: varchar("contentType", { length: 100 }).notNull(),
+    size: bigint("size", { mode: "number" }).notNull(),
+    s3Key: varchar("s3Key", { length: 500 }).notNull(),
+    createdBy: uuid("createdBy").references(() => users.id, {
+      onDelete: "set null",
+    }),
+    createdAt: timestamp("createdAt").defaultNow().notNull(),
+    deletedAt: timestamp("deletedAt"),
+  },
+  (table) => [
+    index("customer_attachment_customer_idx").on(table.customerId),
+    index("customer_attachment_section_idx").on(table.sectionId),
+  ],
+).enableRLS();
+
 export const customersRelations = relations(customers, ({ many }) => ({
   sections: many(customerSections),
+  attachments: many(customerAttachments),
 }));
 
 export const customerSectionsRelations = relations(
   customerSections,
-  ({ one }) => ({
+  ({ one, many }) => ({
     customer: one(customers, {
       fields: [customerSections.customerId],
       references: [customers.id],
+    }),
+    attachments: many(customerAttachments),
+  }),
+);
+
+export const customerAttachmentsRelations = relations(
+  customerAttachments,
+  ({ one }) => ({
+    customer: one(customers, {
+      fields: [customerAttachments.customerId],
+      references: [customers.id],
+    }),
+    section: one(customerSections, {
+      fields: [customerAttachments.sectionId],
+      references: [customerSections.id],
     }),
   }),
 );
